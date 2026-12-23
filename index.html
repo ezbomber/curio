@@ -297,11 +297,12 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .cone{position:absolute;left:50%;top:-30%;width:120%;height:130%;transform:translateX(-50%);background:radial-gradient(ellipse 30% 70% at 50% 0%,rgba(255,255,255,.22),transparent 70%)}
 .floor{position:absolute;left:50%;bottom:16px;width:56%;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),rgba(255,255,255,.05) 50%,transparent 70%)}
 .stage img{position:absolute;left:50%;bottom:6px;height:94%;width:auto;transform:translateX(calc(-50% + var(--px,0px))) translateY(0);filter:drop-shadow(0 18px 18px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(255,255,255,.08));transform-origin:50% 100%;animation:idle 4.8s ease-in-out infinite;animation-delay:var(--ad,0s)}
-.stage img{transform:translateX(calc(-50% + var(--px,0px))) translateY(calc(var(--b,0) * -7px)) scaleY(calc(1 + var(--b,0) * .02))}
+.stage img{left:0;right:0;margin:0 auto;transform:translateX(var(--px,0px)) translateY(calc(var(--b,0) * -7px)) scaleY(calc(1 + var(--b,0) * .02))}
 @keyframes idle{0%,100%{translate:0 0;rotate:0deg;scale:1}22%{rotate:-1.4deg}50%{translate:0 -7px;scale:1 1.012}78%{rotate:1.4deg}}
-.stage img.emote{animation:emote 1.25s cubic-bezier(.3,.7,.3,1) 1}
+.stage img.emote,.groove .stage img.emote{animation:emote 1.25s cubic-bezier(.3,.7,.3,1) 1}
 @keyframes emote{0%{translate:0 0;scale:1}18%{translate:0 2px;scale:1.04 .94}42%{translate:0 -34px;scale:-1 1.03}62%{translate:0 -34px;scale:1 1.03}82%{translate:0 0;scale:1.05 .95}100%{translate:0 0;scale:1}}
 .floor{animation:shadow 4.8s ease-in-out infinite;animation-delay:var(--ad,0s)}
+.groove .stage img,.groove .floor{animation:none}
 @keyframes shadow{50%{scale:.88;opacity:.75}}
 .stage{cursor:pointer}
 .stats{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,3vw,34px)}
@@ -1367,12 +1368,38 @@ void main(){
       buf = new Uint8Array(an.frequencyBinCount);
     } catch (e) { actx = null; }
   }
+  // ---------- the team dances to the song: every bass hit is a move, each avatar its own routine ----------
+  const dancers = [...document.querySelectorAll(".stage")].map((st, k) => ({ st, im: st.querySelector("img"), fl: st.querySelector(".floor"), k, seen: false })).filter(d => d.im);
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { const d = dancers.find(x => x.st === e.target); if (d) d.seen = e.isIntersecting; })); dancers.forEach(d => io.observe(d.st)); }
+  const MOVES = [
+    [{ translate: "0 0", scale: "1" }, { translate: "0 -22px", scale: "1 1.04", offset: .4 }, { translate: "0 2px", scale: "1.06 .94", offset: .8 }, { translate: "0 0", scale: "1" }],          // hop
+    [{ translate: "0 0", rotate: "0deg" }, { translate: "-8px -6px", rotate: "-9deg", offset: .45 }, { translate: "0 0", rotate: "0deg" }],                                                   // lean left
+    [{ translate: "0 0", scale: "1" }, { translate: "0 7px", scale: "1.07 .9", offset: .35 }, { translate: "0 -4px", scale: "1", offset: .75 }, { translate: "0 0", scale: "1" }],             // dip
+    [{ translate: "0 0", rotate: "0deg" }, { translate: "8px -6px", rotate: "9deg", offset: .45 }, { translate: "0 0", rotate: "0deg" }],                                                     // lean right
+  ];
+  const SPIN = [{ translate: "0 0", scale: "1" }, { translate: "0 -26px", scale: "-1 1.03", offset: .45 }, { translate: "0 0", scale: "1" }];
+  let beats = 0, rawNow = 0, fastE = 0, lastStep = 0;
+  function dance(gap, hit) {
+    if (calm || !dancers.length) return;
+    beats++; window.__beats = beats;
+    const dur = Math.min(Math.max(gap * .85, 260), 520);
+    document.body.classList.add("groove");
+    for (const d of dancers) {
+      if (!d.seen) continue;
+      const n = beats + d.k;                                   // each one a beat apart from the next
+      const frames = n % 16 === 0 ? SPIN : MOVES[(n + (d.k % 2) * 2) % 4];
+      d.im.animate(frames, { duration: n % 16 === 0 ? dur * 1.6 : dur, easing: "cubic-bezier(.3,.7,.3,1)" });
+      if (d.fl) d.fl.animate([{ scale: "1", opacity: 1 }, { scale: ".8", opacity: .6, offset: .4 }, { scale: "1", opacity: 1 }], { duration: dur, easing: "ease-out" });
+    }
+    clearTimeout(dance.t); dance.t = setTimeout(() => document.body.classList.remove("groove"), 1500);
+  }
+
   function tickAudio() {
     let target = 0;
     if (an && !au.paused) {
       an.getByteFrequencyData(buf);
       let s = 0; for (let k = 1; k < 8; k++) s += buf[k];
-      const raw = s / 7 / 255; peak = Math.max(raw, peak * .996, .02);
+      const raw = s / 7 / 255; rawNow = raw; peak = Math.max(raw, peak * .996, .02);
       target = Math.max(0, (raw / peak - .5) * 2.2); // relative to recent peak, so it works at any volume
       eqs.forEach((e, k) => e.style.height = (2 + Math.min(buf[2 + k * 7] / 255 / peak, 1) * 14) + "px");
     } else if (!au.paused) {
@@ -1382,6 +1409,14 @@ void main(){
     avg += (bass - avg) * .03;
     const now = performance.now();
     if (bass - avg > .28 && now - lastBeat > 280) { lastBeat = now; flash = Math.max(flash, .1 + bass * .08); }
+    // the dancers listen closer: any kick that jumps above the last moment of the song is a step
+    if (!au.paused) {
+      const r = an ? rawNow : (Math.sin(now / 95) > .9 ? 1 : .2);
+      const jump = r > fastE * 1.22 && r / peak > .5;
+      fastE += (r - fastE) * .12;
+      if (jump && now - lastStep > 240) { dance(Math.min(now - lastStep, 700), r); lastStep = now; }
+      else if (now - lastStep > 900) { dance(500, .5); lastStep = now; }     // quiet bars still get a sway
+    }
     const bv = bass.toFixed(2);
     if (bv !== lastB && now - lastW > 66) { lastB = bv; lastW = now; (lite ? pp : document.body).style.setProperty("--b", bv); }
   }
