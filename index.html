@@ -56,13 +56,34 @@ body.shake main{animation:shake .35s ease-out}
 @keyframes shake{20%{transform:translate(3px,-2px)}40%{transform:translate(-2px,2px)}60%{transform:translate(1px,-1px)}}
 
 /* intro */
-.intro{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;transition:opacity 1.2s var(--ease),filter 1.2s var(--ease),visibility 0s 1.2s}
-.intro.done{opacity:0;filter:blur(20px);visibility:hidden}
-.intro div{text-align:center}
-.intro b{display:block;font:400 clamp(72px,18vw,180px)/.9 var(--goth);animation:flick 1.6s steps(1) both}
-.intro span{display:block;margin-top:18px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.intro{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity 1.3s var(--ease),visibility 0s 1.3s}
+.intro.done{opacity:0;visibility:hidden}
+.intro.done .ibox{transform:scale(1.35);filter:blur(18px);opacity:0}
+.ibox{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform 1.3s var(--ease),filter 1.3s var(--ease),opacity 1.1s var(--ease)}
+.iword{display:flex;font:400 clamp(84px,19vw,200px)/.9 var(--goth);letter-spacing:.01em}
+.iword span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.25em) scale(1.15);animation:iin 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--k) * .13s);text-shadow:0 0 30px rgba(255,255,255,.25)}
+@keyframes iin{60%{filter:blur(2px)}to{opacity:1;filter:blur(0);transform:none}}
+.iword span.lit{animation:iin 1.1s var(--ease) forwards,iflick 3.2s steps(1) 1.6s infinite}
+@keyframes iflick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.35}50%{opacity:1}52%{opacity:.6}53%{opacity:1}}
+.ibar{width:min(340px,62vw);height:1px;margin-top:26px;background:#1c1c1c;overflow:visible}
+.ibar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 12px 1px rgba(255,255,255,.7);position:relative}
+.ibar i::after{content:"";position:absolute;right:-3px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.8)}
+.imeta{width:min(340px,62vw);display:flex;justify-content:space-between;margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-variant-numeric:tabular-nums;transition:opacity .6s}
+.ienter{position:absolute;bottom:-118px;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease),transform 1s var(--ease);pointer-events:none}
+.ienter .itext{font-size:16px;letter-spacing:.06em}
+.ienter small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.iring{position:absolute;top:-58px;width:44px;height:44px;border:1px solid rgba(255,255,255,.5);border-radius:50%;animation:iring 2.4s var(--ease) infinite}
+.iring::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff;box-shadow:0 0 16px 3px rgba(255,255,255,.7)}
+@keyframes iring{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
 .intro.gate{cursor:pointer}
-.intro.gate span{font-size:15px;color:var(--ink);animation:pulse 2.4s ease-in-out infinite}
+.intro.gate .ienter{opacity:1;transform:none;pointer-events:auto}
+.intro.gate .imeta{opacity:.35}
+.sweep{position:absolute;left:-60%;top:46%;width:60%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff 80%,transparent);box-shadow:0 0 30px 6px rgba(255,255,255,.35);opacity:0;animation:sweep 2.6s cubic-bezier(.6,0,.2,1) .2s forwards}
+.sweep.s2{top:58%;height:1px;animation-delay:.75s;animation-duration:3s}
+@keyframes sweep{0%{opacity:0;transform:translateX(0)}15%{opacity:.9}100%{opacity:0;transform:translateX(300%)}}
+.intro.flashout::after{content:"";position:absolute;inset:0;background:#fff;animation:iflash .9s ease-out forwards}
+@keyframes iflash{0%{opacity:.85}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.iword span{animation:none;opacity:1;filter:none;transform:none}.sweep{display:none}}
 @keyframes pulse{50%{opacity:.35}}
 @keyframes flick{0%{opacity:0}8%{opacity:1}11%{opacity:.2}14%{opacity:1}40%{opacity:1}42%{opacity:.4}44%{opacity:1}}
 
@@ -292,11 +313,17 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .teamh{font:400 clamp(34px,4vw,44px)/1 var(--goth);margin:clamp(48px,7vw,80px) 0 22px}
 .role{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcd}
 .about2{margin:0;color:#bdbdbb}
+.dcst{font-style:normal;letter-spacing:0;text-transform:none;color:var(--dim);margin-left:4px}
 .mate .stage{height:clamp(240px,26vw,290px)}
 .join{justify-content:flex-end;background:radial-gradient(ellipse 80% 60% at 70% 20%,#151515,#050505 70%)}
 .join .pc-body{justify-content:center;gap:18px;padding-top:clamp(40px,6vw,70px)}.join .btns{margin-top:0}
 .big2{font:400 clamp(72px,10vw,120px)/.85 var(--goth);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7);text-shadow:0 0 40px rgba(255,255,255,.08)}
 .join p{margin:0;color:#bdbdbb;max-width:34ch}
+.thorns{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;animation:thornBreath 5.5s ease-in-out infinite}
+@keyframes thornBreath{0%,100%{opacity:.92;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.18))}}
+.dc .pc-body,.dc .banner{position:relative;z-index:2}
+.dc .btns{position:relative;z-index:5}
+.lite .thorns{animation:none}
 .lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:4vmin;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 .lb img{max-width:100%;max-height:86vh;box-shadow:0 0 0 1px var(--line),0 40px 120px #000;transform:scale(.96);transition:transform .8s var(--ease)}
@@ -388,7 +415,15 @@ footer{background:#000;border-top:1px solid var(--line)}
 <div class="shutter" id="shutter" aria-hidden="true"></div>
 <div class="halo" id="halo" aria-hidden="true"></div>
 <div class="dot" id="dot" aria-hidden="true"></div>
-<div class="intro" id="intro" aria-hidden="true"><div><b>curio</b><span id="count">000</span></div></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <i class="sweep"></i><i class="sweep s2"></i>
+  <div class="ibox">
+    <b class="iword" id="iword">curio</b>
+    <div class="ibar"><i id="ibar"></i></div>
+    <div class="imeta"><span id="ilabel">loading solara</span><span id="count">000</span></div>
+    <button class="ienter" id="ienter" type="button" tabindex="-1"><span class="iring"></span><span class="itext">click to enter</span><small>sound on</small></button>
+  </div>
+</div>
 
 <nav id="nav">
   <a class="mark" href="#top"><span class="light"></span>curio</a>
@@ -470,7 +505,7 @@ footer{background:#000;border-top:1px solid var(--line)}
     <h2 class="rv">find me</h2>
     <div class="cards">
       <article class="pc dc rv" id="dc">
-        <div class="banner"><img id="dcBan" alt="" hidden><i></i><i></i></div><canvas class="fx" id="dcFx" aria-hidden="true"></canvas>
+        <div class="banner"><img id="dcBan" alt="" hidden><i></i><i></i></div><canvas class="fx" id="dcFx" aria-hidden="true"></canvas><canvas class="thorns" id="dcThorn" aria-hidden="true"></canvas>
         <div class="pc-body">
           <div class="ava"><img id="dcAva" alt="" hidden><span id="dcMono">c</span><img class="deco" id="dcDeco" alt="" hidden><b class="ring" id="dcRing"></b></div>
           <div class="who"><b id="dcName">curio</b><span id="dcUser">on discord</span></div>
@@ -496,12 +531,12 @@ footer{background:#000;border-top:1px solid var(--line)}
       <article class="pc rb mate rv" data-roblox="data/roblox_3565282242.json">
         <div class="stage"><b class="cone"></b><b class="floor"></b><img src="img/roblox_avatar_3565282242.png" alt="Roblox avatar of blur" width="720" height="720" loading="lazy"></div>
         <div class="pc-body">
-          <p class="role"><span class="light"></span>developer · collaborator</p>
+          <p class="role"><span class="light" data-dc="1523154575748763738"></span>developer · collaborator<em class="dcst" data-dcst="1523154575748763738"></em></p>
           <div class="who"><b data-k="displayName">blur</b><span data-k="handle">@oblurity on roblox</span></div>
           <p class="about2">Builds Solara with me.</p>
           <ul class="stats"><li><strong data-k="friends">144</strong>friends</li><li><strong data-k="followers">6</strong>followers</li><li><strong data-k="following">1</strong>following</li></ul>
           <p class="since" data-k="since">On Roblox since May 2022</p>
-          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3565282242/profile" target="_blank" rel="noopener">View profile</a></div>
+          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3565282242/profile" target="_blank" rel="noopener">Roblox profile</a><a class="btn" href="https://discord.com/users/1523154575748763738" target="_blank" rel="noopener">Discord</a></div>
         </div>
       </article>
       <article class="pc join rv" style="--dl:.12s">
@@ -689,16 +724,28 @@ void main(){
     requestAnimationFrame(() => cv.classList.add("on"));
   }
 
-  // ---------- intro ----------
+  // ---------- intro: the word develops out of the dark, a light runs the bar, then you step in ----------
   const intro = $("intro");
-  const ready = () => { intro.classList.add("done"); document.body.classList.add("ready"); };
-  // the entry click counts as the visitor's permission for sound, so the previews start right away
+  $("iword").innerHTML = [..."curio"].map((c, k) => `<span style="--k:${k}"${k === 3 ? ' class="lit"' : ""}>${c}</span>`).join("");
+  const ready = () => { intro.classList.add("flashout"); intro.classList.add("done"); document.body.classList.add("ready"); };
+  // the entry click counts as the visitor's permission for sound, so the previews start right away, fading in
   let entered = false;
   const enter = () => { if (entered) return; entered = true; ready(); try { play(); } catch (e) {} };
-  const gate = () => { $("count").textContent = "click to enter"; intro.classList.add("gate"); intro.addEventListener("pointerdown", enter); addEventListener("keydown", enter, { once: true }); };
-  if (calm) gate(); else {
-    const c0 = performance.now();
-    const count = now => { const p = Math.min((now - c0) / 1400, 1); $("count").textContent = String(Math.round(p * p * 100)).padStart(3, "0"); if (p < 1) requestAnimationFrame(count); else setTimeout(gate, 200); };
+  const gate = () => {
+    $("ilabel").textContent = "ready"; $("count").textContent = "100";
+    intro.classList.add("gate"); intro.addEventListener("pointerdown", enter);
+    addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") enter(); }, { once: true });
+  };
+  const labels = [[0, "loading solara"], [.35, "warming the lights"], [.7, "tuning in"]];
+  if (calm) { $("ibar").style.width = "100%"; gate(); } else {
+    const c0 = performance.now(), D = 2300;
+    const count = now => {
+      const p = Math.min(Math.max((now - c0) / D, 0), 1), e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+      $("count").textContent = String(Math.round(e * 100)).padStart(3, "0");
+      $("ibar").style.width = (e * 100).toFixed(1) + "%";
+      const l = labels.filter(x => x[0] <= p).pop()[1]; if ($("ilabel").textContent !== l) $("ilabel").textContent = l;
+      if (p < 1) requestAnimationFrame(count); else setTimeout(gate, 250);
+    };
     requestAnimationFrame(count);
   }
 
@@ -983,6 +1030,58 @@ void main(){
     }
   })();
 
+  // the Discord card's frame: black thorns of fire licking in from the edges, heaviest at the top (drawn once per size)
+  (() => {
+    const cv = $("dcThorn"); if (!cv) return;
+    const g = cv.getContext("2d");
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    function flame(x, y, nx, ny, len, wid, shade) {   // one tongue: a curved spike from the edge point (x,y) along the inward normal
+      const tx = -ny, ty = nx, bend = (rnd() - .5) * len * 1.3, tip = [x + nx * len + tx * bend, y + ny * len + ty * bend];
+      const c1 = [x + nx * len * .45 + tx * (wid * .9 + bend * .3), y + ny * len * .45 + ty * (wid * .9 + bend * .3)];
+      const c2 = [x + nx * len * .45 + tx * (-wid * .9 + bend * .3), y + ny * len * .45 + ty * (-wid * .9 + bend * .3)];
+      g.beginPath(); g.moveTo(x + tx * wid, y + ty * wid);
+      g.quadraticCurveTo(c1[0], c1[1], tip[0], tip[1]); g.quadraticCurveTo(c2[0], c2[1], x - tx * wid, y - ty * wid); g.closePath();
+      g.fillStyle = shade; g.fill();
+      if (shade === "#000") { g.strokeStyle = "rgba(255,255,255,.28)"; g.lineWidth = 1; g.stroke(); }
+      if (len > 22 && rnd() < .5) {                                  // a white sliver inside the bigger tongues, like the highlights
+        g.beginPath(); g.moveTo(x + nx * len * .2, y + ny * len * .2);
+        g.quadraticCurveTo(c1[0] * .5 + x * .5, c1[1] * .5 + y * .5, x + nx * len * .62 + tx * bend * .5, y + ny * len * .62 + ty * bend * .5);
+        g.strokeStyle = "rgba(235,235,232,.85)"; g.lineWidth = 1.6 + rnd() * 1.8; g.lineCap = "round"; g.stroke();
+      }
+    }
+    function draw() {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2), W = r.width, H = r.height;
+      if (!W || !H) return;
+      cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); seed = 7;
+      const edge = (x0, y0, x1, y1, nx, ny, maxLen, density) => {
+        const L = Math.hypot(x1 - x0, y1 - y0), n = Math.round(L / density);
+        for (let pass = 0; pass < 2; pass++) for (let i = 0; i <= n; i++) {
+          const t = (i + rnd() * .8) / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+          const len = (pass ? .35 : 1) * maxLen * (.25 + rnd() ** 1.6 * .95);
+          flame(x, y, nx, ny, len, (pass ? 3 : 7) + rnd() * (pass ? 5 : 12), pass ? "#262626" : "#000");
+        }
+      };
+      const top = Math.min(120, H * .17), side = Math.min(24, W * .05);
+      // smoke under the crown: grey wisps the flames burn through
+      for (let k = 0; k < 26; k++) { const x = rnd() * W, y = rnd() * top * .9, rr = 14 + rnd() * 34, sg = g.createRadialGradient(x, y, 0, x, y, rr);
+        sg.addColorStop(0, `rgba(170,170,168,${.12 + rnd() * .16})`); sg.addColorStop(1, "rgba(170,170,168,0)"); g.fillStyle = sg; g.beginPath(); g.arc(x, y, rr, 0, 6.29); g.fill(); }
+      edge(0, 0, W, 0, 0, 1, top, 17);          // the crown
+      edge(0, 0, 0, H, 1, 0, side, 19);         // left
+      edge(W, 0, W, H, -1, 0, side, 19);        // right
+      edge(0, H, W, H, 0, -1, side * .7, 22);   // a low edge at the bottom
+      g.lineWidth = 2; g.strokeStyle = "#000"; g.strokeRect(1, 1, W - 2, H - 2);
+    }
+    new ResizeObserver(draw).observe(cv);
+  })();
+
+  // the team's Discord status, when they're on Lanyard
+  document.querySelectorAll("[data-dcst]").forEach(el => fetch("https://api.lanyard.rest/v1/users/" + el.dataset.dcst).then(r => r.json()).then(j => {
+    if (!j.success) return;
+    const st = j.data.discord_status, lt = document.querySelector(`[data-dc="${el.dataset.dcst}"]`);
+    el.textContent = " · " + ({ online: "online", idle: "away", dnd: "busy", offline: "offline" }[st] || st);
+    if (lt && st === "offline") lt.classList.add("off");
+  }).catch(() => {}));
+
   const dc = $("dc"), STATE = { online: "Online", idle: "Away", dnd: "Do not disturb", offline: "Offline" };
   let act = null;
   const ago = ms => { const s0 = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s0 / 3600), m = Math.floor(s0 / 60) % 60, sec = s0 % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); };
@@ -1075,13 +1174,29 @@ void main(){
     `<li><button data-k="${k}"><span class="n">${k + 1}</span><span class="t">${esc(t)}<small>${esc(a)}</small></span><span class="d">0:30</span></button></li>`).join("");
   const rows = [...document.querySelectorAll("#tracks button")];
 
+  let gain = null, lp = null;
+  // every start fades in; the first one also opens up from muffled to full, like walking into the room
+  function fadeIn(secs, open) {
+    if (gain) {
+      const t = actx.currentTime;
+      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(1, t + secs);
+      if (open) { lp.frequency.cancelScheduledValues(t); lp.frequency.setValueAtTime(320, t); lp.frequency.exponentialRampToValueAtTime(20000, t + secs * 1.6); }
+    } else {
+      au.volume = 0; const t0 = performance.now();
+      const st = now => { const p = Math.min((now - t0) / (secs * 1000), 1); au.volume = p * p; if (p < 1) requestAnimationFrame(st); };
+      requestAnimationFrame(st);
+    }
+  }
+  let firstPlay = true;
   function wireAudio() {
     if (actx) { actx.resume(); return; }
     try {
       actx = new (window.AudioContext || window.webkitAudioContext)();
       const src = actx.createMediaElementSource(au);
       an = actx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = .75;
-      src.connect(an); an.connect(actx.destination);
+      gain = actx.createGain(); gain.gain.value = 0;
+      lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 20000; lp.Q.value = .7;
+      src.connect(lp); lp.connect(gain); gain.connect(an); an.connect(actx.destination);
       buf = new Uint8Array(an.frequencyBinCount);
     } catch (e) { actx = null; }
   }
@@ -1123,7 +1238,7 @@ void main(){
   cover.onload = () => { cover.classList.remove("out"); music.classList.add("lit"); };
   ambi.onload = () => ambi.classList.remove("out");
   const fail = () => { $("msg").textContent = "Previews can't play in this view. Open the song in Apple Music instead."; };
-  const play = () => { wireAudio(); au.play().catch(fail); };
+  const play = () => { wireAudio(); fadeIn(firstPlay ? 2.6 : .7, firstPlay); firstPlay = false; au.play().catch(fail); };
   au.onplay = () => { scramble($("tagt"), "Now playing · " + tracks[i][0] + " — " + tracks[i][1], 700); music.classList.add("playing"); music.classList.remove("paused"); $("ppi").innerHTML = PAUSE; pp.setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
   au.onpause = () => { scramble($("tagt"), "Now building · Solara", 700); music.classList.remove("playing"); music.classList.add("paused"); $("ppi").innerHTML = PLAY; pp.setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
   au.onerror = () => { if (au.getAttribute("src")) fail(); };
