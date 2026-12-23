@@ -14,7 +14,8 @@ Setup (once): a Discord application (discord.com/developers/applications, New Ap
 its name becomes the activity's title), and in Rich Presence > Art Assets two images uploaded under the keys
 `curio` (brand/icon512.png) and `solara` (brand/solara512.png). Then:
 
-    python3 tools/discord_presence.py CLIENT_ID          # runs until stopped
+    echo APPLICATION_ID > ~/.curio/discord_app_id       # once; the login agent picks it up within 30 s
+    python3 tools/discord_presence.py [CLIENT_ID]        # runs until stopped
     python3 tools/discord_presence.py CLIENT_ID --once   # set it once and print what was sent
 """
 from __future__ import annotations
@@ -112,10 +113,26 @@ def build(state: str, since: int) -> dict:
     }
 
 
+ID_FILE = Path.home() / ".curio" / "discord_app_id"
+
+
+def client_id() -> str | None:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args:
+        return args[0]
+    if ID_FILE.exists():
+        v = ID_FILE.read_text().strip()
+        return v if v.isdigit() else None
+    return None
+
+
 def main() -> None:
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    cid, once = sys.argv[1], "--once" in sys.argv
+    once = "--once" in sys.argv
+    cid = client_id()
+    while cid is None:                      # installed before the Application ID was saved: wait for it
+        if once:
+            raise SystemExit("no Application ID yet: put it in ~/.curio/discord_app_id")
+        time.sleep(30); cid = client_id()
     since, last, ipc = int(time.time()), None, None
     while True:
         try:
