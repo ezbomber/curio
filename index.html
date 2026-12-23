@@ -480,7 +480,7 @@ void main(){
   const au = $("au"), seek = $("seek"), music = $("listening"), cover = $("cover"), ambi = $("ambi"), pp = $("pp"), artbox = $("artbox");
   const eqs = [...$("eq").children];
   const PLAY = '<path d="M7 4v16l13-8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-  let i = 0, first = true, actx = null, an = null, buf = null, avg = 0, lastBeat = 0, lastB = "";
+  let i = 0, first = true, actx = null, an = null, buf = null, avg = 0, lastBeat = 0, lastB = "", peak = .02;
   const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:30";
   $("tracks").innerHTML = tracks.map(([t, a], k) =>
     `<li><button data-k="${k}"><span class="n">${k + 1}</span><span class="t">${esc(t)}<small>${esc(a)}</small></span><span class="d">0:30</span></button></li>`).join("");
@@ -501,8 +501,9 @@ void main(){
     if (an && !au.paused) {
       an.getByteFrequencyData(buf);
       let s = 0; for (let k = 1; k < 8; k++) s += buf[k];
-      target = Math.max(0, (s / 7 / 255 - .45) * 1.9);
-      eqs.forEach((e, k) => e.style.height = (2 + buf[2 + k * 7] / 255 * 14) + "px");
+      const raw = s / 7 / 255; peak = Math.max(raw, peak * .996, .02);
+      target = Math.max(0, (raw / peak - .5) * 2.2); // relative to recent peak, so it works at any volume
+      eqs.forEach((e, k) => e.style.height = (2 + Math.min(buf[2 + k * 7] / 255 / peak, 1) * 14) + "px");
     } else if (!au.paused) {
       target = .25 + .2 * Math.sin(performance.now() / 160);
     } else eqs.forEach(e => e.style.height = "2px");
