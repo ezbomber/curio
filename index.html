@@ -55,6 +55,9 @@ body.shake main{animation:shake .35s ease-out}
 .intro div{text-align:center}
 .intro b{display:block;font:400 clamp(72px,18vw,180px)/.9 var(--goth);animation:flick 1.6s steps(1) both}
 .intro span{display:block;margin-top:18px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.intro.gate{cursor:pointer}
+.intro.gate span{font-size:15px;color:var(--ink);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
 @keyframes flick{0%{opacity:0}8%{opacity:1}11%{opacity:.2}14%{opacity:1}40%{opacity:1}42%{opacity:.4}44%{opacity:1}}
 
 /* cursor light */
@@ -427,9 +430,13 @@ void main(){
   // ---------- intro ----------
   const intro = $("intro");
   const ready = () => { intro.classList.add("done"); document.body.classList.add("ready"); };
-  if (calm) ready(); else {
+  // the entry click counts as the visitor's permission for sound, so the previews start right away
+  let entered = false;
+  const enter = () => { if (entered) return; entered = true; ready(); try { play(); } catch (e) {} };
+  const gate = () => { $("count").textContent = "click to enter"; intro.classList.add("gate"); intro.addEventListener("pointerdown", enter); addEventListener("keydown", enter, { once: true }); };
+  if (calm) gate(); else {
     const c0 = performance.now();
-    const count = now => { const p = Math.min((now - c0) / 1500, 1); $("count").textContent = String(Math.round(p * p * 100)).padStart(3, "0"); if (p < 1) requestAnimationFrame(count); else setTimeout(ready, 250); };
+    const count = now => { const p = Math.min((now - c0) / 1400, 1); $("count").textContent = String(Math.round(p * p * 100)).padStart(3, "0"); if (p < 1) requestAnimationFrame(count); else setTimeout(gate, 200); };
     requestAnimationFrame(count);
   }
 
@@ -444,21 +451,25 @@ void main(){
   // ---------- projects ----------
   $("list").innerHTML = work.map(([t, d, s, on], k) =>
     `<div class="row rv" style="--dl:${k * .08}s"><b data-t="${esc(t)}">${esc(t)}</b><p>${esc(d)}</p><span class="st${on ? " on" : ""}"><span class="light${on ? "" : " off"}"></span>${esc(s)}</span></div>`).join("");
-  const glyphs = "†‡§¶#*/\\|_";
+  // smooth scramble: letters settle left to right with an ease-out, unsettled ones flicker dimly at ~16 fps
+  const pool = "abcdefghijklmnopqrstuvwxyz";
+  const scr = new WeakMap();
+  function scramble(el, text, dur = 950) {
+    if (calm) { el.textContent = text; return; }
+    cancelAnimationFrame(scr.get(el));
+    const chars = [...text], t0 = performance.now();
+    let tick = 0, rand = chars.map(() => pool[Math.random() * 26 | 0]);
+    const step = now => {
+      const p = Math.min((now - t0) / dur, 1), e = 1 - (1 - p) ** 3, done = e * chars.length;
+      if (now - tick > 60) { tick = now; rand = chars.map(() => pool[Math.random() * 26 | 0]); }
+      el.innerHTML = chars.map((c, i) => i < done || c === " " ? esc(c) : `<span style="opacity:${(.25 + .5 * Math.max(0, 1 - (i - done) / 4)).toFixed(2)}">${rand[i]}</span>`).join("");
+      if (p < 1) scr.set(el, requestAnimationFrame(step)); else el.textContent = text;
+    };
+    scr.set(el, requestAnimationFrame(step));
+  }
   document.querySelectorAll(".row").forEach(r => {
     const b = r.querySelector("b"), word = b.dataset.t;
-    let raf = 0;
-    r.addEventListener("pointerenter", () => {
-      if (calm) return;
-      cancelAnimationFrame(raf);
-      const t0 = performance.now();
-      const step = now => {
-        const p = (now - t0) / 560;
-        b.textContent = [...word].map((c, i) => i < p * word.length || c === " " ? c : glyphs[Math.random() * glyphs.length | 0]).join("");
-        if (p < 1) raf = requestAnimationFrame(step); else b.textContent = word;
-      };
-      raf = requestAnimationFrame(step);
-    });
+    r.addEventListener("pointerenter", () => scramble(b, word, 800));
     r.addEventListener("pointermove", e => { const rc = r.getBoundingClientRect(); r.style.setProperty("--mx", ((e.clientX - rc.left) / rc.width * 100) + "%"); });
   });
 
@@ -549,8 +560,7 @@ void main(){
     i = (k + tracks.length) % tracks.length;
     const [t, a, url, prev, img] = tracks[i];
     const ttl = $("ttl");
-    ttl.textContent = t.toLowerCase();
-    ttl.classList.remove("swap"); void ttl.offsetWidth; if (!first) ttl.classList.add("swap");
+    if (first) ttl.textContent = t.toLowerCase(); else scramble(ttl, t.toLowerCase());
     $("art").textContent = a;
     $("am").href = url;
     $("msg").textContent = "";
@@ -565,8 +575,8 @@ void main(){
   ambi.onload = () => ambi.classList.remove("out");
   const fail = () => { $("msg").textContent = "Previews can't play in this view. Open the song in Apple Music instead."; };
   const play = () => { wireAudio(); au.play().catch(fail); };
-  au.onplay = () => { $("tagt").textContent = "Now playing · " + tracks[i][0] + " — " + tracks[i][1]; music.classList.add("playing"); music.classList.remove("paused"); $("ppi").innerHTML = PAUSE; pp.setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
-  au.onpause = () => { $("tagt").textContent = "Now building · Solara"; music.classList.remove("playing"); music.classList.add("paused"); $("ppi").innerHTML = PLAY; pp.setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
+  au.onplay = () => { scramble($("tagt"), "Now playing · " + tracks[i][0] + " — " + tracks[i][1], 700); music.classList.add("playing"); music.classList.remove("paused"); $("ppi").innerHTML = PAUSE; pp.setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
+  au.onpause = () => { scramble($("tagt"), "Now building · Solara", 700); music.classList.remove("playing"); music.classList.add("paused"); $("ppi").innerHTML = PLAY; pp.setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
   au.onerror = () => { if (au.getAttribute("src")) fail(); };
   au.onloadedmetadata = () => { seek.max = au.duration || 30; $("dur").textContent = fmt(au.duration); };
   au.ontimeupdate = () => {
