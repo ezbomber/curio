@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curio Studios</title>
+<meta name="claude:search" content="A minimal black and white personal site for Curio Studios showing what is being built: Solara, a Roblox open world, and CURIO, an AI production crew for 3D assets. It fades in from black with slow drifting streaks of light like a night street photo, lists current projects with their status, and ends with a monochrome music player that plays song previews from Apple Music. Like a portfolio, devlog or link-in-bio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050505;--bg2:#0b0b0b;--ink:#f2f2f0;--dim:#8a8a88;--line:#1e1e1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* grain + flash */
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:9;opacity:.075;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.flash{position:fixed;inset:0;background:#000;z-index:10;pointer-events:none;opacity:0;animation:develop 2.2s cubic-bezier(.4,0,.2,1)}
+@keyframes develop{from{opacity:1}}
+
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1,h2,h3,.mark{font-weight:800;font-stretch:72%;letter-spacing:-.01em;line-height:1;margin:0;text-transform:lowercase}
+h1{font-size:clamp(44px,8vw,52px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(5vw,16px);position:relative;z-index:3}
+nav .mark{font-size:22px}
+nav div{display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:10px 0;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;margin-top:-76px;min-height:min(94vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 62% 42%,#343434,#121212 55%,#050505)}
+.streaks{position:absolute;inset:-20% -10%;transform:rotate(-7deg)}
+.s{position:absolute;left:0;width:55vw;height:var(--h,4px);top:var(--y);border-radius:9px;background:linear-gradient(90deg,transparent,rgba(255,255,255,var(--o,1)) 75%,transparent);animation:drive var(--d) cubic-bezier(.45,.05,.55,.95) var(--dl) infinite;transform:translateX(-110%);opacity:0}
+.s::after{content:"";position:absolute;inset:-26px -10px;background:radial-gradient(ellipse at 70% 50%,rgba(255,255,255,calc(var(--o,1)*.22)),transparent 70%)}
+@keyframes drive{0%{opacity:0;transform:translateX(-60%)}25%,70%{opacity:1}100%{opacity:0;transform:translateX(150%)}}
+.lamp{position:absolute;left:5%;top:17%;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fff 18%,rgba(255,255,255,.25) 45%,transparent 70%);animation:hum 7s ease-in-out infinite}
+.lamp::after{content:"";position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%)}
+@keyframes hum{50%{opacity:.7;transform:scale(.96)}}
+.torch{position:absolute;inset:0;background:radial-gradient(circle 340px at var(--x,62%) var(--y,40%),rgba(255,255,255,.05),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#050505);pointer-events:none}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:rise 1.6s cubic-bezier(.16,1,.3,1) both}
+.hero h1 span:nth-child(1) i{animation-delay:.7s}.hero h1 span:nth-child(2) i{animation-delay:.85s}
+.hero p{margin:20px 0 0;color:#bdbdbb;font-size:17px;max-width:44ch;animation:fade 1.6s cubic-bezier(.16,1,.3,1) 1.2s both}
+@keyframes rise{from{transform:translateY(105%);opacity:0;letter-spacing:.04em}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.hero .layer{position:absolute;inset:0;will-change:transform}
+
+/* work */
+.row{position:relative;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) auto;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.row:hover::before{transform:scaleX(1)}
+.row b{font-weight:800;font-stretch:72%;font-size:26px;line-height:1;text-transform:lowercase;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.row:hover b{transform:translateX(6px)}
+.row p{margin:0;color:var(--dim);max-width:60ch;transition:color .8s}
+.row:hover p{color:#c4c4c2}
+.st{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--dim)}
+.st.on{color:var(--ink)}.st.on::before{background:var(--ink);border-color:var(--ink);box-shadow:0 0 10px #fff;animation:blink 4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55;box-shadow:0 0 3px #fff}}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.st{order:-1}}
+
+/* player */
+.music{background:var(--bg2)}
+.player{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:760px){.player{grid-template-columns:minmax(0,1fr)}}
+.art{position:relative;aspect-ratio:1;overflow:hidden;background:radial-gradient(circle at 40% 45%,#2e2e2e,#030303);box-shadow:0 30px 60px -20px #000}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.9);transition:opacity .9s ease,transform 30s linear}
+.art img[hidden]{display:none}.art img.out{opacity:0}
+.playing .art img{transform:scale(1.08)}
+.art .ph{position:absolute;inset:0;display:grid;place-items:end start;padding:20px;font:800 26px/1 Archivo,sans-serif;font-stretch:72%}
+.now{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.eq{display:flex;gap:2px;align-items:end;height:12px}
+.eq span{width:3px;height:3px;background:var(--ink)}
+.playing .eq span{animation:eq .9s ease-in-out infinite alternate}
+.eq span:nth-child(2){animation-delay:-.35s!important}.eq span:nth-child(3){animation-delay:-.6s!important}.eq span:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{from{height:3px}to{height:12px}}
+#ttl{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
+#art{color:var(--dim);margin:0}
+.ctl{display:flex;align-items:center;gap:8px;margin:22px 0 12px}
+.ctl button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.ctl button:hover{background:#1a1a1a}
+.ctl #pp{width:60px;height:60px;background:var(--ink);color:#000}
+.ctl #pp{transition:transform .5s cubic-bezier(.16,1,.3,1)}.ctl #pp:hover{transform:scale(1.05)}
+.ctl svg{width:22px;height:22px;fill:currentColor}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#seek{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,0%),#2a2a2a var(--p,0%))}
+#seek::-moz-range-track{height:2px;background:linear-gradient(90deg,var(--ink) var(--p,0%),#2a2a2a var(--p,0%))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--ink);margin-top:-5px}
+#seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--ink)}
+.msg{font-size:13px;color:var(--dim);min-height:20px;margin:6px 0 0}
+ol{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+ol button{width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:52px;padding:6px 10px;text-align:left;transition:background .2s}
+ol button:hover{background:#151515}
+ol .n{color:var(--dim);font-size:13px;text-align:right}
+ol .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol .t small{color:var(--dim);font-size:14px;margin-left:8px}
+ol .d{color:var(--dim);font-size:13px}
+ol .cur .t,ol .cur .n{color:#fff}
+ol .cur{background:#141414}
+.open{display:inline-flex;align-items:center;margin-top:22px;border:1px solid #3a3a3a;text-decoration:none;font-size:15px;padding:11px 20px;min-height:44px;transition:background .2s,color .2s}
+.open:hover{background:var(--ink);color:#000}
+.note{font-size:13px;color:var(--dim);margin-top:14px}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:28px max(5vw,16px);border-top:1px solid var(--line)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.s{transform:translateX(60%)}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+
+<nav>
+  <span class="mark">curio studios</span>
+  <div><a href="#work">Work</a><a href="#listening">Listening</a></div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="layer" id="par" aria-hidden="true"><div class="streaks" id="streaks"></div><div class="lamp"></div></div>
+  <div class="torch" id="torch" aria-hidden="true"></div>
+  <div class="in">
+    <h1><span><i>building solara</i></span><span><i>and the crew that builds it</i></span></h1>
+    <p>An open world on Roblox, made with CURIO, an AI production crew I'm training to research, model and check every asset in it.</p>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="in">
+    <h2>now building</h2>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band music" id="listening">
+  <div class="in player" id="player">
+    <div class="art"><div class="ph">late builds</div><img id="cover" alt="" hidden></div>
+    <div>
+      <div class="now"><span class="eq"><span></span><span></span><span></span><span></span></span><span id="state">late builds · on repeat while building</span></div>
+      <h3 id="ttl">nightcall</h3>
+      <p id="art">Kavinsky</p>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="pp" aria-label="Play"><svg viewBox="0 0 24 24" id="ppi"><path d="M7 4v16l13-8z"/></svg></button>
+        <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Seek"><span id="dur">0:30</span></div>
+      <p class="msg" id="msg"></p>
+      <ol id="tracks"></ol>
+      <a class="open" id="am" href="https://music.apple.com/" target="_blank" rel="noopener">Full song in Apple Music</a>
+      <p class="note">30-second previews from Apple Music. Sample playlist, until the real one is in.</p>
+    </div>
+  </div>
+</section>
+
+<footer><span>Curio Studios · 2026</span><span>Made at night</span></footer>
+<audio id="au" preload="none"></audio>
+
+<script>
+{
+  const work = [
+    ["Solara", "An open world on Roblox. Hills, rivers and roads are designed area by area, then rebuilt in a dev place and checked in game.", "In development", true],
+    ["CURIO", "A producer you talk to. It researches references, builds 3D assets, inspects them and reports back honestly. Next: running on its own models.", "Training", true],
+    ["Asset studio", "Cars with real interiors and engines, buildings with water and energy, roads and terrain. Every asset ships with a measured performance budget.", "In progress", false],
+    ["Command centre", "The control room where every agent, job and build is watched from one screen.", "Running", false]
+  ];
+  const tracks = [
+    ["Nightcall", "Kavinsky", "https://music.apple.com/us/album/nightcall/1442447952?i=1442447970", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/45/fb/d245fbf9-8570-fdc0-5e6b-aa528c130486/mzaf_11947081694159530687.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c1/2d/fe/c12dfe8f-cdf6-e179-d69a-8ec35f760266/00602537248681.rgb.jpg/600x600bb.jpg"],
+    ["Midnight City", "M83", "https://music.apple.com/us/album/midnight-city/1674216738?i=1674217008", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/a2/d3/74a2d361-c6bb-9880-a8d1-d999833d2891/mzaf_15783493292556356203.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/c6/ed/73c6edb3-924c-27f0-28f8-1470906d6780/cover.jpg/600x600bb.jpg"],
+    ["Intro", "The xx", "https://music.apple.com/us/album/intro/1850810462?i=1850810463", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/1d/e9/4a1de930-f0f2-484c-eea9-7d46bcd89de8/mzaf_11582686532983847296.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png/600x600bb.jpg"],
+    ["Space Song", "Beach House", "https://music.apple.com/us/album/space-song/997913392?i=997914096", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/61/14/416114cc-282e-4c76-2808-a3eb9c3f973d/mzaf_6665874998714897722.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/e0/d5/09e0d559-0682-f0f0-5e0c-3cd11e3114fd/beachhouse_depressioncherry_2400_300.jpg/600x600bb.jpg"],
+    ["Retrograde", "James Blake", "https://music.apple.com/us/album/retrograde/1440871055?i=1440871816", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/5b/8a/6a5b8a0f-cdbe-a458-36d2-e1ad37a7cba9/mzaf_17648106273827747879.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2a/d7/d8/2ad7d8cd-2ab6-d08c-5490-2704c10ca2bc/00602537351374.rgb.jpg/600x600bb.jpg"]
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // light streaks: [top %, duration s, delay s, height px, opacity]
+  const st = [[20,16,0,4,.85],[27,24,-9,2,.4],[44,19,-5,5,.7],[55,28,-17,2,.35],[66,21,-12,3,.5],[36,32,-22,9,.18]];
+  $("streaks").innerHTML = st.map(([y,d,dl,h,o]) => `<i class="s" style="--y:${y}%;--d:${d}s;--dl:${dl}s;--h:${h}px;--o:${o}"></i>`).join("");
+
+  const hero = $("hero"), torch = $("torch");
+  // eased torch + gentle scroll parallax
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, par = $("par");
+  let tx = 0, ty = 0, cx = 0, cy = 0, live = false;
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    tx = e.clientX - r.left; ty = e.clientY - r.top;
+    if (!live) { cx = tx; cy = ty; live = true; tick(); }
+  });
+  function tick() {
+    cx += (tx - cx) * .06; cy += (ty - cy) * .06;
+    torch.style.setProperty("--x", cx + "px"); torch.style.setProperty("--y", cy + "px");
+    live = Math.abs(tx - cx) + Math.abs(ty - cy) > .5;
+    if (live) requestAnimationFrame(tick);
+  }
+  if (!calm) addEventListener("scroll", () => requestAnimationFrame(() => {
+    const y = scrollY; if (y < innerHeight) par.style.transform = `translateY(${y * .25}px)`;
+  }), { passive: true });
+
+  $("list").innerHTML = work.map(([t, d, s, on]) =>
+    `<div class="row"><b>${esc(t)}</b><p>${esc(d)}</p><span class="st${on ? " on" : ""}">${esc(s)}</span></div>`).join("");
+
+  // player
+  const au = $("au"), seek = $("seek"), player = $("player"), cover = $("cover");
+  const PLAY = '<path d="M7 4v16l13-8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+  let i = 0;
+  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:30";
+  $("tracks").innerHTML = tracks.map(([t, a], k) =>
+    `<li><button data-k="${k}"><span class="n">${k + 1}</span><span class="t">${esc(t)}<small>${esc(a)}</small></span><span class="d">0:30</span></button></li>`).join("");
+  const rows = [...document.querySelectorAll("#tracks button")];
+
+  function load(k) {
+    i = (k + tracks.length) % tracks.length;
+    const [t, a, url, prev, img] = tracks[i];
+    $("ttl").textContent = t.toLowerCase();
+    $("art").textContent = a;
+    $("am").href = url;
+    $("msg").textContent = "";
+    cover.hidden = false;
+    cover.classList.add("out");
+    setTimeout(() => { cover.src = img; }, cover.src ? 450 : 0);
+    au.src = prev;
+    seek.value = 0; seek.style.setProperty("--p", "0%"); $("cur").textContent = "0:00";
+    rows.forEach((r, n) => r.classList.toggle("cur", n === i));
+  }
+  cover.onload = () => cover.classList.remove("out");
+  cover.onerror = () => { cover.hidden = true; };
+  function play() {
+    au.play().catch(() => {
+      $("msg").textContent = "Previews can't play in this view. Open the song in Apple Music instead.";
+    });
+  }
+  au.onplay = () => { player.classList.add("playing"); $("ppi").innerHTML = PAUSE; $("pp").setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
+  au.onpause = () => { player.classList.remove("playing"); $("ppi").innerHTML = PLAY; $("pp").setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
+  au.onerror = () => { if (au.src) $("msg").textContent = "Previews can't play in this view. Open the song in Apple Music instead."; };
+  au.onloadedmetadata = () => { seek.max = au.duration || 30; $("dur").textContent = fmt(au.duration); };
+  au.ontimeupdate = () => {
+    if (seek.matches(":active")) return;
+    seek.value = au.currentTime;
+    seek.style.setProperty("--p", (au.currentTime / (au.duration || 30) * 100) + "%");
+    $("cur").textContent = fmt(au.currentTime);
+  };
+  au.onended = () => { load(i + 1); play(); };
+  seek.oninput = () => { au.currentTime = +seek.value; seek.style.setProperty("--p", (seek.value / seek.max * 100) + "%"); };
+  $("pp").onclick = () => au.paused ? play() : au.pause();
+  $("next").onclick = () => { const was = !au.paused; load(i + 1); if (was) play(); };
+  $("prev").onclick = () => { if (au.currentTime > 3) { au.currentTime = 0; return; } const was = !au.paused; load(i - 1); if (was) play(); };
+  rows.forEach(r => r.onclick = () => { const k = +r.dataset.k; if (k === i && !au.paused) { au.pause(); return; } if (k !== i) load(k); play(); });
+  load(0);
+}
+</script>
+</body>
+</html>
