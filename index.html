@@ -45,6 +45,7 @@ img{-webkit-user-drag:none;user-drag:none}
 /* live background */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 2.5s ease}
 #gl.on{opacity:1}
+#gl.on[style*="opacity"]{transition:none}
 main,nav,footer{position:relative;z-index:2}
 .grain{position:fixed;inset:-50%;pointer-events:none;z-index:20;opacity:.08;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
@@ -58,35 +59,40 @@ body.shake main{animation:shake .35s ease-out}
 /* intro */
 .intro{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse 70% 60% at 50% 52%,#0b0b0b,#000 75%);overflow:hidden;transition:opacity 1.4s var(--ease),visibility 0s 1.4s}
 .intro.done{opacity:0;visibility:hidden}
-.istage{position:absolute;left:50%;top:53%;width:min(78vw,112vh);aspect-ratio:3/2;transform:translate(-50%,-50%) scale(.96);animation:idrift 9s var(--ease) forwards;transition:transform 1.4s var(--ease),filter 1.4s var(--ease)}
-@keyframes idrift{to{transform:translate(-50%,-50%) scale(1.03)}}
+.istage{position:absolute;left:50%;top:50%;width:min(76vw,104vh);aspect-ratio:3/2;transform:translate(-50%,-50%);opacity:.85;transition:transform 1.4s var(--ease),filter 1.4s var(--ease),opacity 1.4s var(--ease)}
+.intro.gate .istage{opacity:.55}
 .intro.done .istage{transform:translate(-50%,-50%) scale(1.6);filter:blur(14px)}
 #icv{position:absolute;inset:0;width:100%;height:100%}
 .ilabels{position:absolute;inset:0}
-.ilabels span{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d8d8d6;white-space:nowrap;opacity:0;text-shadow:0 0 8px #000,0 0 18px #000;transition:opacity .9s var(--ease)}
-.ilabels span::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.7)}
-.ilabels span.on{opacity:.9;animation:iflick2 .5s steps(1)}
-@keyframes iflick2{0%{opacity:0}20%{opacity:.9}35%{opacity:.2}55%{opacity:.9}}
-.itop{position:absolute;left:clamp(20px,4vw,56px);top:clamp(18px,3.4vw,44px);display:flex;align-items:baseline;gap:12px}
+.ilabels span{position:absolute;transform:translate(-50%,-4px);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#cfcfcd;white-space:nowrap;opacity:0;transition:opacity 1.2s var(--ease)}
+.ilabels span em{font-style:normal;padding:3px 7px;background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.08)}
+.ilabels span::before{content:"";order:-1;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.7)}
+.ilabels span.on{opacity:.9}
+.itop{position:absolute;left:50%;top:clamp(18px,3.4vh,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.itop .irow{display:flex;flex-direction:column;align-items:center;gap:2px}
+.itop>span{white-space:nowrap}
+@media(max-width:640px){.ilabels{display:none}.istage{width:94vw}.ienter{width:128px;height:128px;margin:-64px 0 0 -64px}.iring{width:128px;height:128px;margin:-65px 0 0 -65px}}
 .iword{display:flex;font:400 clamp(44px,6vw,72px)/.9 var(--goth)}
 .iword span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.2em);animation:iin 1s var(--ease) forwards;animation-delay:calc(.2s + var(--k) * .1s);text-shadow:0 0 24px rgba(255,255,255,.25)}
 @keyframes iin{to{opacity:1;filter:blur(0);transform:none}}
-.iword span.lit{animation:iin 1s var(--ease) forwards,iflick 3.4s steps(1) 2s infinite}
+.iword{font-size:clamp(38px,4.6vw,56px)}
 @keyframes iflick{0%,100%{opacity:1}48%{opacity:.35}50%{opacity:1}52%{opacity:.6}53%{opacity:1}}
-.itop>span{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:0;animation:iin 1s var(--ease) .9s forwards}
-.icorner{position:absolute;right:clamp(20px,4vw,56px);top:clamp(26px,4vw,54px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-variant-numeric:tabular-nums}
+.itop>span{font-size:11px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:var(--dim);opacity:0;animation:iin 1s var(--ease) .9s forwards}
+.icorner{display:flex;justify-content:space-between;width:min(360px,64vw);gap:6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-variant-numeric:tabular-nums}
 .icorner em{font-style:normal;color:var(--ink)}
-.ifoot{position:absolute;left:50%;bottom:clamp(26px,5vh,56px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:22px}
+.ifoot{position:absolute;left:50%;bottom:clamp(24px,5vh,52px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
 .ibar{width:min(360px,64vw);height:1px;background:#1c1c1c}
 .ibar i{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 12px 1px rgba(255,255,255,.7);position:relative}
 .ibar i::after{content:"";position:absolute;right:-3px;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(255,255,255,.8)}
-.ienter{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity 1s var(--ease),transform 1s var(--ease);pointer-events:none;min-height:44px}
-.ienter .itext{font:400 26px/1 var(--goth);letter-spacing:.02em;text-shadow:0 0 20px rgba(255,255,255,.35)}
+.ienter{position:absolute;left:50%;top:50%;width:148px;height:148px;margin:-74px 0 0 -74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle,rgba(0,0,0,.92) 58%,rgba(0,0,0,.6) 72%,transparent 74%);border:1px solid rgba(255,255,255,.4);box-shadow:0 0 40px rgba(255,255,255,.08),inset 0 0 24px rgba(255,255,255,.05);color:var(--ink);font:inherit;cursor:pointer;opacity:0;transform:scale(.9);transition:opacity 1s var(--ease),transform 1s var(--ease),border-color .5s,box-shadow .5s;pointer-events:none;z-index:3}
+.ienter:hover{border-color:#fff;box-shadow:0 0 60px rgba(255,255,255,.2),inset 0 0 30px rgba(255,255,255,.1)}
+.ienter .itext{font:400 25px/1 var(--goth);letter-spacing:.02em;text-shadow:0 0 20px rgba(255,255,255,.35)}
 .ienter small{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
-.iring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border:1px solid rgba(255,255,255,.35);border-radius:50%;animation:iring 2.8s var(--ease) infinite;pointer-events:none}
-@keyframes iring{0%{transform:scale(.5);opacity:0}30%{opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.iring{position:absolute;left:50%;top:50%;width:148px;height:148px;margin:-75px 0 0 -75px;border:1px solid rgba(255,255,255,.35);border-radius:50%;animation:iring 2.8s var(--ease) infinite;pointer-events:none}
+@keyframes iring{0%{transform:scale(1);opacity:0}20%{opacity:.7}100%{transform:scale(1.6);opacity:0}}
 .intro.gate{cursor:pointer}
 .intro.gate .ienter{opacity:1;transform:none;pointer-events:auto}
+.intro.gate .ibar{opacity:.5}
 .intro.gate .ibar{opacity:.25;transition:opacity 1s}
 .intro.flashout::after{content:"";position:absolute;inset:0;background:#fff;animation:iflash .9s ease-out forwards;pointer-events:none}
 @keyframes iflash{0%{opacity:.75}100%{opacity:0}}
@@ -109,7 +115,7 @@ h2{font-size:clamp(40px,6vw,52px);margin-bottom:36px}
 
 /* frosted nav */
 nav{position:fixed;inset:0 0 auto;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,16px);transition:background .8s,border-color .8s;border-bottom:1px solid transparent}
-nav.glass{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border-color:var(--line)}
+nav.glass{background:rgba(0,0,0,.82);border-color:var(--line)}
 nav .mark{font-size:28px;text-decoration:none;display:flex;align-items:center;gap:12px}
 nav div{display:flex;gap:24px}
 nav div a{text-decoration:none;color:var(--dim);font-size:15px;padding:10px 0;transition:color .4s,text-shadow .4s}
@@ -124,10 +130,12 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px max(5vw,16px) clamp(40px,7vw,88px)}
 .hero .in{width:100%}
-.tag{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:#cfcfcd;margin-bottom:26px;padding:8px 14px;border:1px solid var(--line);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hero h1{font-size:clamp(64px,13vw,168px);text-shadow:0 0 calc(40px + var(--b,0)*70px) rgba(255,255,255,calc(.18 + var(--b,0)*.45))}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:#cfcfcd;margin-bottom:26px;padding:8px 14px;border:1px solid var(--line);background:rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(64px,13vw,168px);text-shadow:0 0 34px rgba(255,255,255,.16)}
+.hero h1 .w{will-change:auto}
 .hero h1 .w{display:inline-block;opacity:0}
-.ready .hero h1 .w{animation:focus 1.8s var(--ease) both;animation-delay:calc(.1s + var(--i)*.11s)}
+.ready .hero h1 .w{animation:focus 1.8s var(--ease) backwards;animation-delay:calc(.1s + var(--i)*.11s);opacity:1}
+.hero h1 .w.done{animation:none;filter:none;transform:none}
 @keyframes focus{from{opacity:0;filter:blur(16px);transform:translateY(20%) scale(1.04)}to{opacity:1}}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:28px}
 .hero p{margin:0;color:#b0b0ae;font-size:17px;max-width:46ch;opacity:0}
@@ -242,6 +250,8 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 @media(max-width:680px){.shot.map.is3d{aspect-ratio:4/3}}
 /* profile cards */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);perspective:1400px}
+.cards.team{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.cards.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
 .pc{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:linear-gradient(#0a0a0a,#050505);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .9s var(--ease),border-color .8s,box-shadow .8s}
 .js .pc.rv.on{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
@@ -285,13 +295,19 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .stage{position:relative;height:clamp(260px,30vw,330px);overflow:hidden;background:#050505;transform-style:preserve-3d}
 .cone{position:absolute;left:50%;top:-30%;width:120%;height:130%;transform:translateX(-50%);background:radial-gradient(ellipse 30% 70% at 50% 0%,rgba(255,255,255,.22),transparent 70%)}
 .floor{position:absolute;left:50%;bottom:16px;width:56%;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.22),rgba(255,255,255,.05) 50%,transparent 70%)}
-.stage img{position:absolute;left:50%;bottom:6px;height:94%;width:auto;transform:translateX(calc(-50% + var(--px,0px))) translateY(0);filter:drop-shadow(0 18px 18px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(255,255,255,.08));animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -8px}}
+.stage img{position:absolute;left:50%;bottom:6px;height:94%;width:auto;transform:translateX(calc(-50% + var(--px,0px))) translateY(0);filter:drop-shadow(0 18px 18px rgba(0,0,0,.8)) drop-shadow(0 0 30px rgba(255,255,255,.08));transform-origin:50% 100%;animation:idle 4.8s ease-in-out infinite;animation-delay:var(--ad,0s)}
+.stage img{transform:translateX(calc(-50% + var(--px,0px))) translateY(calc(var(--b,0) * -7px)) scaleY(calc(1 + var(--b,0) * .02))}
+@keyframes idle{0%,100%{translate:0 0;rotate:0deg;scale:1}22%{rotate:-1.4deg}50%{translate:0 -7px;scale:1 1.012}78%{rotate:1.4deg}}
+.stage img.emote{animation:emote 1.25s cubic-bezier(.3,.7,.3,1) 1}
+@keyframes emote{0%{translate:0 0;scale:1}18%{translate:0 2px;scale:1.04 .94}42%{translate:0 -34px;scale:-1 1.03}62%{translate:0 -34px;scale:1 1.03}82%{translate:0 0;scale:1.05 .95}100%{translate:0 0;scale:1}}
+.floor{animation:shadow 4.8s ease-in-out infinite;animation-delay:var(--ad,0s)}
+@keyframes shadow{50%{scale:.88;opacity:.75}}
+.stage{cursor:pointer}
 .stats{list-style:none;margin:0;padding:0;display:flex;gap:clamp(18px,3vw,34px)}
 .stats li{display:flex;flex-direction:column;color:var(--dim);font-size:14px}
 .stats strong{font:400 44px/1 var(--goth);color:#fff;text-shadow:0 0 20px rgba(255,255,255,.3)}
 .since{margin:0;color:var(--dim);font-size:14px}
-.lite .stage img{animation:none;filter:none}.lite .banner i{animation:none;opacity:.6;transform:translateX(40%)}
+.lite .stage img{filter:none}.lite .banner i{animation:none;opacity:.6;transform:translateX(40%)}
 /* devlog */
 .logl{list-style:none;margin:0;padding:0;position:relative}
 .logl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(#fff6,#fff1 60%,transparent)}
@@ -363,11 +379,11 @@ nav div a{text-transform:lowercase;letter-spacing:.04em}
 .logo{display:inline-block;line-height:0}
 .logo svg{width:100%;height:auto;display:block}
 .nemb{width:30px;margin-right:8px;vertical-align:middle;transition:transform 1.2s var(--ease),filter .8s}
-.nemb{width:30px;height:30px;mix-blend-mode:screen;transition:filter .4s,transform 1.2s var(--ease)}.mark:hover .nemb{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,255,255,.35))}
-.iemb{width:clamp(54px,6vw,78px);align-self:center;margin-right:4px;opacity:0;animation:iemb 1.4s var(--ease) .05s forwards;mix-blend-mode:screen}
+.nemb{width:34px;height:34px;transition:filter .4s,transform 1.2s var(--ease)}.mark:hover .nemb{filter:brightness(1.35) drop-shadow(0 0 8px rgba(255,255,255,.35))}
+.iemb{width:clamp(30px,3vw,40px);align-self:center;margin:0;opacity:0;animation:iemb 1.4s var(--ease) .05s forwards;mix-blend-mode:screen}
 @keyframes iemb{from{opacity:0;transform:scale(.6) rotate(-40deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes ispin{to{transform:rotate(360deg)}}
-.flogo{display:block;width:min(760px,90vw);height:auto;margin:0 auto clamp(30px,5vw,60px);mix-blend-mode:screen;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.flogo{display:block;width:min(620px,80vw);height:auto;margin:0 auto clamp(30px,5vw,60px);padding-top:clamp(50px,7vw,90px);filter:drop-shadow(0 0 40px rgba(255,255,255,.06))}
 .lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:4vmin;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 .lb img{max-width:100%;max-height:86vh;box-shadow:0 0 0 1px var(--line),0 40px 120px #000;transform:scale(.96);transition:transform .8s var(--ease)}
@@ -441,6 +457,8 @@ ol .cur .n::after{content:"";position:absolute;right:2px;top:50%;width:6px;heigh
 .note{font-size:13px;color:var(--dim);margin-top:14px}
 
 footer{background:#000;border-top:1px solid var(--line)}
+html,body{overflow-x:clip}
+@media(max-width:560px){nav div{gap:14px!important}nav div a{font-size:11px!important;white-space:nowrap}nav div a[href="#work"],nav div a[href="#log"]{display:none}}
 .big{font:400 clamp(80px,22vw,300px)/.8 var(--goth);text-align:center;padding:clamp(40px,6vw,80px) 16px 0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.2);user-select:none;overflow:hidden;background:radial-gradient(circle 220px at var(--fx,50%) var(--fy,60%),#fff,rgba(255,255,255,.08) 70%);-webkit-background-clip:text;background-clip:text}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:28px max(5vw,16px)}
 .foot span{display:flex;align-items:center;gap:12px}
@@ -463,17 +481,17 @@ footer{background:#000;border-top:1px solid var(--line)}
 <div class="dot" id="dot" aria-hidden="true"></div>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="istage"><canvas id="icv"></canvas><div class="ilabels" id="ilabels"></div></div>
-  <div class="itop"><img class="iemb" src="brand/star256.png" alt="" draggable="false"><b class="iword" id="iword">curio</b><span>studios interactive</span></div>
-  <div class="icorner"><span id="ilabel">surveying the island</span><span><em id="count">000</em> / 100</span></div>
+  <div class="itop"><div class="irow"><img class="iemb" src="brand/star256.png?v=3" alt="" draggable="false"><b class="iword" id="iword">curio</b></div><span>studios interactive</span></div>
+  <button class="ienter" id="ienter" type="button" tabindex="-1"><span class="iring"></span><span class="itext">enter</span><small>sound on</small></button>
   <div class="ifoot">
+    <div class="icorner"><span id="ilabel">surveying the island</span><span><em id="count">000</em> / 100</span></div>
     <div class="ibar"><i id="ibar"></i></div>
-    <button class="ienter" id="ienter" type="button" tabindex="-1"><span class="iring"></span><span class="itext">enter solara</span><small>sound on</small></button>
   </div>
 </div>
 
 <div class="veil" aria-hidden="true"><i></i></div>
 <nav id="nav">
-  <a class="mark" href="#top"><img class="nemb" src="brand/star96.png" alt="" draggable="false">curio</a>
+  <a class="mark" href="#top"><img class="nemb" src="brand/star96.png?v=3" alt="" draggable="false">curio</a>
   <div><a href="#solara">Solara</a><a href="#work">Work</a><a href="#log">Log</a><a href="#listening">Listening</a><a href="#connect">Find me</a></div>
 </nav>
 
@@ -586,7 +604,18 @@ footer{background:#000;border-top:1px solid var(--line)}
           <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3565282242/profile" target="_blank" rel="noopener">Roblox profile</a><a class="btn" href="https://discord.com/users/1523154575748763738" target="_blank" rel="noopener">Discord</a></div>
         </div>
       </article>
-      <article class="pc join rv" style="--dl:.12s">
+      <article class="pc rb mate rv" style="--dl:.08s" data-roblox="data/roblox_3882587392.json">
+        <div class="stage"><b class="cone"></b><b class="floor"></b><img src="img/roblox_avatar_3882587392.png" alt="Roblox avatar of vlael" width="720" height="720" loading="lazy"></div>
+        <div class="pc-body">
+          <p class="role"><span class="light"></span>developer · collaborator</p>
+          <div class="who"><b data-k="displayName">vlael</b><span data-k="handle">@vlael1ty on roblox</span></div>
+          <p class="about2">Builds Solara with me.</p>
+          <ul class="stats"><li><strong data-k="friends">42</strong>friends</li><li><strong data-k="followers">2</strong>followers</li><li><strong data-k="following">3</strong>following</li></ul>
+          <p class="since" data-k="since">On Roblox since September 2022</p>
+          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3882587392/profile" target="_blank" rel="noopener">Roblox profile</a></div>
+        </div>
+      </article>
+      <article class="pc join rv" style="--dl:.16s">
         <div class="pc-body">
           <b class="big2">you?</b>
           <p>Want to build Solara with us? Say hi on Discord.</p>
@@ -599,8 +628,7 @@ footer{background:#000;border-top:1px solid var(--line)}
 </main>
 
 <footer>
-  <img class="flogo rv" src="brand/logo_web.jpg" alt="Curio Studios Interactive" draggable="false">
-  <div class="big" id="big" aria-hidden="true">curio</div>
+  <img class="flogo rv" src="brand/logo_web.png" alt="Curio Studios Interactive" draggable="false">
   <div class="foot"><span>Curio Studios Interactive · 2026</span><span><span class="light"></span>Made at night · <span id="clock"></span></span></div>
 </footer>
 <div class="lb" id="lb" aria-hidden="true"><img id="lbimg" alt=""><p id="lbcap"></p></div>
@@ -749,7 +777,9 @@ void main(){
     let t0 = performance.now(), visible = true, prev = 0, ft = 16;
     document.addEventListener("visibilitychange", () => { visible = !document.hidden; prev = 0; if (visible) requestAnimationFrame(frame); });
     let lastDraw = 0, lastScroll = 0;
-    addEventListener("scroll", () => lastScroll = performance.now(), { passive: true });
+    let dimQ = false;
+    const dim = () => { dimQ = false; if (!lite) cv.style.opacity = Math.max(.14, 1 - scrollY / (innerHeight * .9)).toFixed(3); };
+    addEventListener("scroll", () => { lastScroll = performance.now(); if (!dimQ) { dimQ = true; requestAnimationFrame(dim); } }, { passive: true });
     function frame(now) {
       if (!visible) return;
       const off = scrollY > innerHeight;
@@ -776,7 +806,7 @@ void main(){
 
   // ---------- intro: Solara's island surveys itself out of the dark (contours from its real height map), then you step in ----------
   const intro = $("intro");
-  $("iword").innerHTML = [..."curio"].map((c, k) => `<span style="--k:${k}"${k === 3 ? ' class="lit"' : ""}>${c}</span>`).join("");
+  $("iword").innerHTML = [..."curio"].map((c, k) => `<span style="--k:${k}">${c}</span>`).join("");
   const ready = () => { intro.classList.add("flashout"); intro.classList.add("done"); document.body.classList.add("ready"); };
   let entered = false;
   const enter = () => { if (entered) return; entered = true; ready(); try { play(); } catch (e) {} };
@@ -785,8 +815,8 @@ void main(){
     intro.classList.add("gate"); intro.addEventListener("pointerdown", enter);
     addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") enter(); }, { once: true });
   };
-  const PLACES = [["solara mountains", 36.75, 9.74], ["northridge forest", 52.17, 23.22], ["silverlake", 47.19, 32.36], ["riverside", 15.56, 36.69], ["solara international airport", 75.93, 31.4], ["grand harbor", 79.14, 53.54], ["westhaven", 19.41, 66.29], ["pueblo de la costa", 54.58, 57.63], ["solara wetlands", 55.06, 70.38], ["solara keys", 88.13, 77.36]];
-  $("ilabels").innerHTML = PLACES.map(([n, x, y]) => `<span style="left:${x}%;top:${y}%">${n}</span>`).join("");
+  const PLACES = [["solara mountains", 36.75, 9.74], ["northridge forest", 52.17, 23.22], ["silverlake", 47.19, 32.36], ["riverside", 15.56, 36.69], ["solara international airport", 75.93, 31.4], ["grand harbor", 79.14, 53.54], ["westhaven", 19.41, 66.29], ["solara wetlands", 55.06, 70.38], ["solara keys", 88.13, 77.36]];
+  $("ilabels").innerHTML = PLACES.map(([n, x, y]) => `<span style="left:${x}%;top:${y}%"><em>${n}</em></span>`).join("");
   const steps = [[0, "surveying the island"], [.3, "raising the hills"], [.55, "filling the rivers"], [.78, "lighting the towns"]];
   let segs = null;   // contour segments [x1,y1,x2,y2,level,order]
   const hm = new Image(); hm.src = "img/height.png";
@@ -840,6 +870,13 @@ void main(){
   let wi = 0;
   $("h1").innerHTML = $("h1").textContent.split(" ").map(w =>
     `<span class="w" style="--i:${wi++}">${[...w].map(ch => esc(ch)).join("")}</span>`).join(" ");
+  document.querySelectorAll(".stage").forEach((st, k) => {
+    const im = st.querySelector("img"); if (!im) return;
+    st.style.setProperty("--ad", (-k * 1.7) + "s");
+    st.addEventListener("click", () => { im.classList.remove("emote"); void im.offsetWidth; im.classList.add("emote"); });
+    im.addEventListener("animationend", e => e.animationName === "emote" && im.classList.remove("emote"));
+  });
+  $("h1").addEventListener("animationend", e => e.target.classList?.contains("w") && e.target.classList.add("done"));
 
   // ---------- marquee ----------
   $("marq").innerHTML = "<span><b>solara</b> · curio · asset studio · command centre · </span>".repeat(4);
@@ -1249,9 +1286,9 @@ void main(){
   document.addEventListener("pointerover", e => dot.classList.toggle("big", !!e.target.closest("a,button,input,.hero")));
   function follow() {
     hx += (mouse.tx - hx) * .07; hy += (mouse.ty - hy) * .07;
-    dx += (mouse.tx - dx) * .35; dy += (mouse.ty - dy) * .35;
+    dx = mouse.tx; dy = mouse.ty;
     halo.style.transform = `translate(${hx}px,${hy}px)`;
-    dot.style.transform = `translate(${dx}px,${dy}px)`;
+    dot.style.transform = `translate3d(${dx}px,${dy}px,0)`;
     moving = Math.abs(mouse.tx - hx) + Math.abs(mouse.ty - hy) > .3;
     if (moving) requestAnimationFrame(follow);
   }
@@ -1266,8 +1303,6 @@ void main(){
   });
 
   // ---------- footer light ----------
-  const big = $("big");
-  big.parentElement.addEventListener("pointermove", e => { const r = big.getBoundingClientRect(); big.style.setProperty("--fx", (e.clientX - r.left) + "px"); big.style.setProperty("--fy", (e.clientY - r.top) + "px"); });
   const clock = () => { const d = new Date(); $("clock").innerHTML = String(d.getHours()).padStart(2, "0") + "<i>:</i>" + String(d.getMinutes()).padStart(2, "0"); };
   clock(); setInterval(clock, 15000);
 

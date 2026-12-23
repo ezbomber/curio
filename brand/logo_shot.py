@@ -15,6 +15,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 out = Path(argv[0]); out.mkdir(parents=True, exist_ok=True)
 size = int(argv[1]) if len(argv) > 1 else 1600
+CUT = "--cut" in argv
 FONT = Path(__file__).resolve().parent / "fonts" / "PirataOne-Regular.ttf"
 
 
@@ -181,14 +182,15 @@ def flash_and_camera(sc, target, dist, lens, w, h):
     sc.render.film_transparent = False
 
 
-def shot(name, text, w, h, star_scale, lens):
-    sc = reset(); m = chrome(); studio_env(sc); floor(sc)
+def shot(name, text, w, h, star_scale, lens, gap=.3):
+    sc = reset(); m = chrome(); studio_env(sc)
+    if not CUT: floor(sc)
     ob = word(text, m)
     x0, x1, z0, z1 = bounds(ob)
     width = x1 - x0
     r = (z1 - z0) * star_scale
     rr = r * .36
-    sz = z1 + rr * 1.22 + (z1 - z0) * .3
+    sz = z1 + rr * 1.22 + (z1 - z0) * gap
     star_curve(m, (0, 0, sz), rr)
     mid = Vector((0, 0, (z0 + sz + rr * 1.3) / 2))
     aspect = w / h
@@ -197,10 +199,12 @@ def shot(name, text, w, h, star_scale, lens):
     span = width / 0.58 if aspect > 1 else (z1 - z0 + r * 3.2) / 0.62
     dist = span / 2 / math.tan(fov / 2) * (1 if aspect > 1 else 1)
     flash_and_camera(sc, mid, dist, lens, w, h)
+    if CUT:
+        sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"; name = name.replace("_raw", "_cut")
     sc.render.filepath = str(out / name)
     bpy.ops.render.render(write_still=True)
 
 
-shot("logo_raw.png", "curio", size, int(size * 9 / 16), .2, 85)
+shot("logo_raw.png", "curio", size, int(size * 9 / 16), .2, 85, gap=.06)
 shot("icon_raw.png", "c", size * 2 // 3, size * 2 // 3, .19, 85)
 print("logo_shot: wrote", out)

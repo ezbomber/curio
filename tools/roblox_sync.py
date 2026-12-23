@@ -4,7 +4,7 @@ Run by .github/workflows/roblox.yml every day; run by hand with: python tools/ro
 import io, json, pathlib, urllib.request
 from PIL import Image, ImageOps
 
-USERS = [11800063639, 3565282242]   # me, then the team (blur)
+USERS = [11800063639, 3565282242, 3882587392]   # me, then the team (blur, vlael)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def get(url):
