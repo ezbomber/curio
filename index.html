@@ -7,6 +7,11 @@
 <meta name="claude:search" content="A black and white street-style personal site for Curio Studios showing what is being built: Solara, a Roblox open world, and CURIO, an AI production crew for 3D assets. A live shader background of smoke and long-exposure light streaks follows the cursor and pulses to the music, under gothic blackletter type, with a flash-photo intro, glowing status lights and a monochrome Apple Music preview player. Like a portfolio, devlog or link-in-bio page.">
 <meta property="og:title" content="curio studios">
 <meta property="og:description" content="Building Solara, and the crew that builds it.">
+<meta property="og:image" content="https://ezbomber.github.io/curio/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ezbomber.github.io/curio/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800&display=swap" rel="stylesheet">
@@ -259,6 +264,25 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .stats strong{font:400 44px/1 var(--goth);color:#fff;text-shadow:0 0 20px rgba(255,255,255,.3)}
 .since{margin:0;color:var(--dim);font-size:14px}
 .lite .stage img{animation:none;filter:none}.lite .banner i{animation:none;opacity:.6;transform:translateX(40%)}
+/* devlog */
+.logl{list-style:none;margin:0;padding:0;position:relative}
+.logl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:linear-gradient(#fff6,#fff1 60%,transparent)}
+.lg{position:relative;display:grid;grid-template-columns:90px minmax(0,240px) minmax(0,1fr);gap:6px 28px;padding:18px 0 18px 34px;border-bottom:1px solid var(--line);align-items:baseline}
+.lg::before{content:"";position:absolute;left:1px;top:25px;width:9px;height:9px;border-radius:50%;background:#000;border:1px solid #fff8;transition:background .6s,box-shadow .6s}
+.lg:first-child::before{background:#fff;box-shadow:0 0 12px 2px rgba(255,255,255,.6)}
+.lg:hover::before{background:#fff;box-shadow:0 0 14px 3px rgba(255,255,255,.55)}
+.lg time{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.lg b{font:400 30px/1 var(--goth)}
+.lg span{color:#bdbdbb}
+@media(max-width:680px){.lg{grid-template-columns:minmax(0,1fr)}}
+/* drops */
+.drops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.drop{position:relative;margin:0;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#050505;cursor:zoom-in}
+.drop img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1.2s;filter:brightness(.85)}
+.drop:hover img{transform:scale(1.04);filter:brightness(1)}
+.drop figcaption{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;gap:10px;font-size:13px;text-shadow:0 0 10px #000}
+.drop figcaption b{font:400 24px/1 var(--goth)}
+.drop figcaption span{color:#bbb;align-self:end}
 .lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:4vmin;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 .lb img{max-width:100%;max-height:86vh;box-shadow:0 0 0 1px var(--line),0 40px 120px #000;transform:scale(.96);transition:transform .8s var(--ease)}
@@ -354,7 +378,7 @@ footer{background:#000;border-top:1px solid var(--line)}
 
 <nav id="nav">
   <a class="mark" href="#top"><span class="light"></span>curio</a>
-  <div><a href="#solara">Solara</a><a href="#work">Work</a><a href="#listening">Listening</a><a href="#connect">Find me</a></div>
+  <div><a href="#solara">Solara</a><a href="#work">Work</a><a href="#log">Log</a><a href="#listening">Listening</a><a href="#connect">Find me</a></div>
 </nav>
 
 <main>
@@ -381,6 +405,21 @@ footer{background:#000;border-top:1px solid var(--line)}
       <figure class="shot rv" data-full="img/house.jpg"><img src="img/house.jpg" alt="Riverside house with a tin roof and a porch" loading="lazy" decoding="async" width="1200" height="792"><figcaption><b>riverside</b><span>The first house. Every part modelled.</span></figcaption></figure>
       <div class="fact rv" style="--dl:.1s"><b>riverside</b><p>The first town, laid out on the map's river bend.</p><ul><li><strong>67</strong>buildings</li><li><strong>55</strong>houses</li><li><strong>11</strong>shops</li><li><strong>1</strong>church</li></ul></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="drops" hidden>
+  <div class="in">
+    <h2 class="rv">latest drops</h2>
+    <p class="wip rv"><span class="light"></span>Shot by CURIO every time something gets approved</p>
+    <div class="drops" id="dropsGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="log">
+  <div class="in">
+    <h2 class="rv">devlog</h2>
+    <ol class="logl"><li class="lg rv" style="--dl:0.00s"><time>23 dec</time><b>Money that's real</b><span>Wallets, a bank and a ledger, all kept on the server so nobody can fake their cash.</span></li><li class="lg rv" style="--dl:0.05s"><time>23 dec</time><b>Built for 120 players</b><span>Measured every part of the world and ranked what would slow a full server.</span></li><li class="lg rv" style="--dl:0.10s"><time>23 dec</time><b>CURIO's marketing agent</b><span>Every time I approve something, CURIO shoots it in black and white.</span></li><li class="lg rv" style="--dl:0.15s"><time>23 dec</time><b>The map</b><span>Solara's island drawn from its own terrain, now in 3D on this page.</span></li><li class="lg rv" style="--dl:0.20s"><time>17 dec</time><b>Tannin Creek</b><span>A crossroads town laid out; forests in stands with clearings between them.</span></li><li class="lg rv" style="--dl:0.25s"><time>16 dec</time><b>Riverside planned</b><span>Streets, blocks and plots worked out from the ground they sit on.</span></li><li class="lg rv" style="--dl:0.30s"><time>10 dec</time><b>Drop back in</b><span>Lose connection and you get 90 seconds to come back exactly where you were.</span></li><li class="lg rv" style="--dl:0.35s"><time>9 dec</time><b>Frame-time bench</b><span>Frame times measured on every kind of device, phones included.</span></li></ol>
   </div>
 </section>
 
@@ -673,9 +712,10 @@ void main(){
   document.querySelectorAll(".shot").forEach(el => el.addEventListener("click", () => {
     if (el.classList.contains("is3d")) return;
     lbimg.src = el.dataset.full; lbimg.alt = el.querySelector("img").alt;
-    $("lbcap").textContent = el.querySelector("figcaption span").textContent;
+    $("lbcap").textContent = el.querySelector("figcaption span")?.textContent || "The map of Solara, drawn from its own terrain.";
     lb.classList.add("open");
   }));
+  window.__lb = (src, cap) => { lbimg.src = src; lbimg.alt = cap || ""; $("lbcap").textContent = cap || ""; lb.classList.add("open"); };
   const shut = () => lb.classList.remove("open");
   lb.addEventListener("click", shut);
   addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
@@ -834,6 +874,22 @@ void main(){
       }
     };
   }
+
+  // ---------- latest drops: data/promo.json, written by CURIO's marketing agent after the owner says yes ----------
+  fetch("data/promo.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).then(feed => {
+    const shots = [];
+    (feed || []).forEach(f => (f.shots || []).forEach(src => shots.push({ src, title: f.title, date: f.date })));
+    if (!shots.length) return;
+    const g = $("dropsGrid");
+    shots.slice(0, 9).forEach(sh => {
+      const fig = document.createElement("figure"); fig.className = "drop rv on";
+      const img = document.createElement("img"); img.src = sh.src; img.alt = sh.title; img.loading = "lazy";
+      const cap = document.createElement("figcaption"); const b = document.createElement("b"); b.textContent = sh.title.toLowerCase();
+      const sp = document.createElement("span"); sp.textContent = sh.date; cap.append(b, sp);
+      fig.append(img, cap); fig.addEventListener("click", () => window.__lb && window.__lb(sh.src)); g.appendChild(fig);
+    });
+    $("drops").hidden = false;
+  }).catch(() => {});
 
   // ---------- find me: live Discord (Lanyard) and Roblox (synced daily into data/roblox.json) ----------
   const DISCORD = "1532312057796624404";
