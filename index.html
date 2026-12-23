@@ -573,7 +573,7 @@ html,body{overflow-x:clip}
       <article class="pc dc rv" id="dc">
         <div class="banner"><img id="dcBan" alt="" hidden><i></i><i></i></div><canvas class="fx" id="dcFx" aria-hidden="true"></canvas><canvas class="thorns" id="dcThorn" aria-hidden="true"></canvas>
         <div class="pc-body">
-          <div class="ava"><img id="dcAva" alt="" hidden><span id="dcMono">c</span><img class="deco" id="dcDeco" alt="" hidden><b class="ring" id="dcRing"></b></div>
+          <div class="ava"><img id="dcAva" src="img/discord_avatar.png" alt="Discord avatar of curio"><span id="dcMono" hidden>c</span><img class="deco" id="dcDeco" alt="" hidden><b class="ring" id="dcRing"></b></div>
           <div class="who"><b id="dcName">curio</b><span id="dcUser">@curiocrew on discord</span></div>
           <ul class="tags"><li>solara</li><li>curio studios</li><li>roblox dev</li><li>night owl</li></ul>
           <p class="state" id="dcState"><span class="light off"></span>Connecting…</p>
@@ -1231,7 +1231,7 @@ void main(){
     if (lt && st === "offline") lt.classList.add("off");
   }).catch(() => {}));
 
-  const SHOW_AVATAR = false;   // the Discord avatar is a photo: off until the owner says otherwise
+  const SHOW_AVATAR = true;    // owner approved showing the Discord avatar (24 Dec)
   const dc = $("dc"), STATE = { online: "Online", idle: "Away", dnd: "Do not disturb", offline: "Offline" };
   let act = null;
   const ago = ms => { const s0 = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s0 / 3600), m = Math.floor(s0 / 60) % 60, sec = s0 % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); };
