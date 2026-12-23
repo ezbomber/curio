@@ -607,12 +607,12 @@ html,body{overflow-x:clip}
       <article class="pc rb mate rv" style="--dl:.08s" data-roblox="data/roblox_3882587392.json">
         <div class="stage"><b class="cone"></b><b class="floor"></b><img src="img/roblox_avatar_3882587392.png" alt="Roblox avatar of vlael" width="720" height="720" loading="lazy"></div>
         <div class="pc-body">
-          <p class="role"><span class="light"></span>developer · collaborator</p>
+          <p class="role"><span class="light" data-dc="926795277652877322"></span>developer · collaborator<em class="dcst" data-dcst="926795277652877322"></em></p>
           <div class="who"><b data-k="displayName">vlael</b><span data-k="handle">@vlael1ty on roblox</span></div>
           <p class="about2">Builds Solara with me.</p>
           <ul class="stats"><li><strong data-k="friends">42</strong>friends</li><li><strong data-k="followers">2</strong>followers</li><li><strong data-k="following">3</strong>following</li></ul>
           <p class="since" data-k="since">On Roblox since September 2022</p>
-          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3882587392/profile" target="_blank" rel="noopener">Roblox profile</a></div>
+          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3882587392/profile" target="_blank" rel="noopener">Roblox profile</a><a class="btn" href="https://discord.com/users/926795277652877322" target="_blank" rel="noopener">Discord</a></div>
         </div>
       </article>
       <article class="pc join rv" style="--dl:.16s">
@@ -1317,16 +1317,17 @@ void main(){
   const rows = [...document.querySelectorAll("#tracks button")];
 
   let gain = null, lp = null;
+  const VOL = .4;   // music level: about 40% of full
   window.__gain = () => gain ? +gain.gain.value.toFixed(3) : null;
   // every start fades in; the first one also opens up from muffled to full, like walking into the room
   function fadeIn(secs, open, from = 320) {
     if (gain) {
       const t = actx.currentTime;
-      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(1, t + secs);
+      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(VOL, t + secs);
       if (open) { lp.frequency.cancelScheduledValues(t); lp.frequency.setValueAtTime(from, t); lp.frequency.exponentialRampToValueAtTime(20000, t + secs * 1.5); }
     } else {
       au.volume = 0; const t0 = performance.now();
-      const st = now => { const p = Math.min((now - t0) / (secs * 1000), 1); au.volume = p * p; if (p < 1) requestAnimationFrame(st); };
+      const st = now => { const p = Math.min((now - t0) / (secs * 1000), 1); au.volume = p * p * VOL; if (p < 1) requestAnimationFrame(st); };
       requestAnimationFrame(st);
     }
   }
