@@ -4,7 +4,7 @@ Run by .github/workflows/roblox.yml every day; run by hand with: python tools/ro
 import io, json, pathlib, urllib.request
 from PIL import Image, ImageOps
 
-USER = 11800063639
+USERS = [11800063639, 3565282242]   # me, then the team (blur)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def get(url):
@@ -21,16 +21,21 @@ def bw(png, out):
     g = ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=1)
     Image.merge("RGBA", (g, g, g, a)).save(out, optimize=True)
 
-u = js(f"https://users.roblox.com/v1/users/{USER}")
-count = lambda k: js(f"https://friends.roblox.com/v1/users/{USER}/{k}/count")["count"]
-data = {
-    "id": USER, "name": u["name"], "displayName": u["displayName"], "created": u["created"][:10],
-    "description": u.get("description", ""), "friends": count("friends"), "followers": count("followers"),
-    "following": count("followings"), "url": f"https://www.roblox.com/users/{USER}/profile",
-}
-for kind, size, out in [("avatar", "720x720", "roblox_avatar.png"), ("avatar-headshot", "420x420", "roblox_head.png")]:
-    t = js(f"https://thumbnails.roblox.com/v1/users/{kind}?userIds={USER}&size={size}&format=Png&isCircular=false")["data"][0]
-    if t.get("state") == "Completed":
-        bw(get(t["imageUrl"]), ROOT / "img" / out)
-(ROOT / "data" / "roblox.json").write_text(json.dumps(data, indent=1) + "\n")
-print(data)
+def sync(USER: int, suffix: str) -> dict:
+    u = js(f"https://users.roblox.com/v1/users/{USER}")
+    count = lambda k: js(f"https://friends.roblox.com/v1/users/{USER}/{k}/count")["count"]  # noqa: E731
+    data = {
+        "id": USER, "name": u["name"], "displayName": u["displayName"], "created": u["created"][:10],
+        "description": u.get("description", ""), "friends": count("friends"), "followers": count("followers"),
+        "following": count("followings"), "url": f"https://www.roblox.com/users/{USER}/profile",
+    }
+    for kind, size, out in [("avatar", "720x720", f"roblox_avatar{suffix}.png"), ("avatar-headshot", "420x420", f"roblox_head{suffix}.png")]:
+        t = js(f"https://thumbnails.roblox.com/v1/users/{kind}?userIds={USER}&size={size}&format=Png&isCircular=false")["data"][0]
+        if t.get("state") == "Completed":
+            bw(get(t["imageUrl"]), ROOT / "img" / out)
+    (ROOT / "data" / f"roblox{suffix}.json").write_text(json.dumps(data, indent=1) + "\n")
+    return data
+
+
+for i, uid in enumerate(USERS):
+    print(sync(uid, "" if i == 0 else f"_{uid}"))

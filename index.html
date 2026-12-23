@@ -283,6 +283,20 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .drop figcaption{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;gap:10px;font-size:13px;text-shadow:0 0 10px #000}
 .drop figcaption b{font:400 24px/1 var(--goth)}
 .drop figcaption span{color:#bbb;align-self:end}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.8)}
+.fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;mix-blend-mode:screen}
+.deco{position:absolute;inset:-12%;width:124%!important;height:124%!important;border-radius:0!important;object-fit:contain;filter:grayscale(1) brightness(1.15)!important;pointer-events:none}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:13px;padding:5px 11px;border:1px solid #2a2a2a;border-radius:999px;color:#cfcfcd;background:rgba(255,255,255,.02);transition:border-color .5s,box-shadow .5s}
+.tags li:hover{border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.2)}
+.teamh{font:400 clamp(34px,4vw,44px)/1 var(--goth);margin:clamp(48px,7vw,80px) 0 22px}
+.role{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcd}
+.about2{margin:0;color:#bdbdbb}
+.mate .stage{height:clamp(240px,26vw,290px)}
+.join{justify-content:flex-end;background:radial-gradient(ellipse 80% 60% at 70% 20%,#151515,#050505 70%)}
+.join .pc-body{justify-content:center;gap:18px;padding-top:clamp(40px,6vw,70px)}.join .btns{margin-top:0}
+.big2{font:400 clamp(72px,10vw,120px)/.85 var(--goth);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7);text-shadow:0 0 40px rgba(255,255,255,.08)}
+.join p{margin:0;color:#bdbdbb;max-width:34ch}
 .lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:4vmin;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 .lb img{max-width:100%;max-height:86vh;box-shadow:0 0 0 1px var(--line),0 40px 120px #000;transform:scale(.96);transition:transform .8s var(--ease)}
@@ -456,10 +470,11 @@ footer{background:#000;border-top:1px solid var(--line)}
     <h2 class="rv">find me</h2>
     <div class="cards">
       <article class="pc dc rv" id="dc">
-        <div class="banner"><i></i><i></i></div>
+        <div class="banner"><img id="dcBan" alt="" hidden><i></i><i></i></div><canvas class="fx" id="dcFx" aria-hidden="true"></canvas>
         <div class="pc-body">
-          <div class="ava"><img id="dcAva" alt="" hidden><span id="dcMono">c</span><b class="ring" id="dcRing"></b></div>
+          <div class="ava"><img id="dcAva" alt="" hidden><span id="dcMono">c</span><img class="deco" id="dcDeco" alt="" hidden><b class="ring" id="dcRing"></b></div>
           <div class="who"><b id="dcName">curio</b><span id="dcUser">on discord</span></div>
+          <ul class="tags"><li>solara</li><li>curio studios</li><li>roblox dev</li><li>night owl</li></ul>
           <p class="state" id="dcState"><span class="light off"></span>Connecting…</p>
           <div class="about"><span>about me</span><p>Building Solara, an open world on Roblox, and CURIO, the crew that helps make it. Mostly up at night.</p></div>
           <div class="act" id="dcAct" hidden><img id="dcArt" alt="" hidden><div><b id="dcActT"></b><span id="dcActS"></span><span class="bar2" id="dcBar" hidden><i id="dcBarI"></i></span></div><em id="dcTime"></em></div>
@@ -473,6 +488,27 @@ footer{background:#000;border-top:1px solid var(--line)}
           <ul class="stats"><li><strong id="rbFriends">131</strong>friends</li><li><strong id="rbFollowers">2</strong>followers</li><li><strong id="rbFollowing">2</strong>following</li></ul>
           <p class="since" id="rbSince">On Roblox since October 2026</p>
           <div class="btns"><a class="btn pri" id="rbLink" href="https://www.roblox.com/users/11800063639/profile" target="_blank" rel="noopener">View profile</a><a class="btn" href="https://www.roblox.com/users/11800063639/profile" target="_blank" rel="noopener">Add friend</a></div>
+        </div>
+      </article>
+    </div>
+    <h3 class="rv teamh">the team</h3>
+    <div class="cards team">
+      <article class="pc rb mate rv" data-roblox="data/roblox_3565282242.json">
+        <div class="stage"><b class="cone"></b><b class="floor"></b><img src="img/roblox_avatar_3565282242.png" alt="Roblox avatar of blur" width="720" height="720" loading="lazy"></div>
+        <div class="pc-body">
+          <p class="role"><span class="light"></span>developer · collaborator</p>
+          <div class="who"><b data-k="displayName">blur</b><span data-k="handle">@oblurity on roblox</span></div>
+          <p class="about2">Builds Solara with me.</p>
+          <ul class="stats"><li><strong data-k="friends">144</strong>friends</li><li><strong data-k="followers">6</strong>followers</li><li><strong data-k="following">1</strong>following</li></ul>
+          <p class="since" data-k="since">On Roblox since May 2022</p>
+          <div class="btns"><a class="btn pri" href="https://www.roblox.com/users/3565282242/profile" target="_blank" rel="noopener">View profile</a></div>
+        </div>
+      </article>
+      <article class="pc join rv" style="--dl:.12s">
+        <div class="pc-body">
+          <b class="big2">you?</b>
+          <p>Want to build Solara with us? Say hi on Discord.</p>
+          <div class="btns"><a class="btn pri" href="https://discord.com/users/1532312057796624404" target="_blank" rel="noopener">Message me</a></div>
         </div>
       </article>
     </div>
@@ -912,6 +948,41 @@ void main(){
     $("rbSince").textContent = "On Roblox since " + dt.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   }).catch(() => {});
 
+  // the team: each card fills itself from its own synced Roblox file
+  document.querySelectorAll("[data-roblox]").forEach(card => fetch(card.dataset.roblox, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const set = (k, v) => { const el = card.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
+    set("displayName", d.displayName); set("handle", "@" + d.name + " on roblox");
+    set("friends", d.friends); set("followers", d.followers); set("following", d.following);
+    set("since", "On Roblox since " + new Date(d.created + "T12:00:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" }));
+  }).catch(() => {}));
+
+  // the Discord card's profile effect: drifting sparks of light, brighter on the bass
+  (() => {
+    const cv = $("dcFx"); if (!cv || calm) return;
+    const g = cv.getContext("2d"); let W = 0, H = 0, on = false, dpr = Math.min(devicePixelRatio, 1.5), last = 0;
+    const P = Array.from({ length: lite ? 18 : 36 }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.6, v: .02 + Math.random() * .05, w: Math.random() * 6.28, a: .3 + Math.random() * .7 }));
+    const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
+    new ResizeObserver(size).observe(cv); size();
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(step); }).observe(cv);
+    function step(t) {
+      if (!on || document.hidden) return;
+      requestAnimationFrame(step);
+      if (t - last < 33) return;
+      const dt = Math.min((t - last) / 1000, .1); last = t;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const boost = 1 + (typeof bass === "number" ? bass : 0) * 1.5;
+      for (const p of P) {
+        p.y += p.v * dt * boost; p.w += dt * 1.3; if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); }
+        const x = (p.x + Math.sin(p.w) * .012) * W, y = p.y * H, fade = Math.sin(Math.PI * Math.min(Math.max(p.y, 0), 1));
+        const al = p.a * fade * .8 * (.6 + .4 * Math.sin(p.w * 2.3));
+        const gr = g.createRadialGradient(x, y, 0, x, y, p.r * 5);
+        gr.addColorStop(0, `rgba(255,255,255,${al})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, p.r * 5, 0, 6.29); g.fill();
+      }
+    }
+  })();
+
   const dc = $("dc"), STATE = { online: "Online", idle: "Away", dnd: "Do not disturb", offline: "Offline" };
   let act = null;
   const ago = ms => { const s0 = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s0 / 3600), m = Math.floor(s0 / 60) % 60, sec = s0 % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); };
@@ -925,6 +996,8 @@ void main(){
     dc.className = dc.className.replace(/ st-\w+/g, "") + " st-" + st;
     $("dcName").textContent = (u.global_name || u.username || "curio").toLowerCase();
     $("dcUser").textContent = "@" + u.username + " on discord";
+    const deco = u.avatar_decoration_data && u.avatar_decoration_data.asset;
+    if (deco) { const dd = $("dcDeco"); dd.src = `https://cdn.discordapp.com/avatar-decoration-presets/${deco}.png?size=240&passthrough=true`; dd.hidden = false; }
     if (u.avatar) { const a = $("dcAva"); a.src = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`; a.hidden = false; $("dcMono").hidden = true; }
     $("dcState").innerHTML = `<span class="light${st === "offline" ? " off" : ""}"></span>` + STATE[st];
     const sp = d.listening_to_spotify && d.spotify;
