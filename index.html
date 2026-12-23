@@ -64,7 +64,7 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 
 /* glowing light */
 .light{position:relative;width:7px;height:7px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 6px #fff}
-.light::after{content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 35%,transparent 70%);animation:breathe 3.6s ease-in-out infinite}
+.light::after{scale:calc(1 + var(--b,0)*1.2);content:"";position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.12) 35%,transparent 70%);animation:breathe 3.6s ease-in-out infinite}
 .light.off{background:transparent;border:1px solid #444;box-shadow:none}.light.off::after{display:none}
 @keyframes breathe{50%{opacity:.35;transform:scale(.8)}}
 
@@ -72,7 +72,7 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px max(5vw,16px) clamp(40px,7vw,88px)}
 .hero .in{width:100%}
 .tag{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:#cfcfcd;margin-bottom:26px;padding:8px 14px;border:1px solid var(--line);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hero h1{font-size:clamp(64px,13vw,168px);text-shadow:0 0 40px rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(64px,13vw,168px);text-shadow:0 0 calc(40px + var(--b,0)*70px) rgba(255,255,255,calc(.18 + var(--b,0)*.45))}
 .hero h1 .w{display:inline-block;opacity:0}
 .ready .hero h1 .w{animation:focus 1.8s var(--ease) both;animation-delay:calc(.1s + var(--i)*.11s)}
 @keyframes focus{from{opacity:0;filter:blur(16px);transform:translateY(20%) scale(1.04)}to{opacity:1}}
@@ -89,7 +89,7 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .marq{overflow:hidden;padding:22px 0;border-block:1px solid var(--line);background:rgba(0,0,0,.55);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marq div{display:flex;width:max-content;animation:marq 70s linear infinite}
 .marq span{font:400 clamp(56px,10vw,128px)/1 var(--goth);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);padding-right:.4em;white-space:nowrap}
-.marq span b{font-weight:400;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 30px rgba(255,255,255,.55)}
+.marq span b{font-weight:400;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 calc(30px + var(--b,0)*50px) rgba(255,255,255,.55)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* sections sit on darkened glass over the background */
@@ -194,7 +194,7 @@ footer{background:#000;border-top:1px solid var(--line)}
 <main>
 <header class="hero" id="top">
   <div class="in">
-    <span class="tag"><span class="light"></span>Now building · Solara</span>
+    <span class="tag"><span class="light"></span><span id="tagt">Now building · Solara</span></span>
     <h1 id="h1">building solara</h1>
     <div class="sub">
       <p>An open world on Roblox, and CURIO, the AI production crew I'm training to research, model and check every asset in it.</p>
@@ -229,7 +229,7 @@ footer{background:#000;border-top:1px solid var(--line)}
       <p class="msg" id="msg"></p>
       <ol id="tracks"></ol>
       <a class="open" id="am" href="https://music.apple.com/" target="_blank" rel="noopener">Full song in Apple Music</a>
-      <p class="note">30-second previews from Apple Music. The background moves with the bass.</p>
+      <p class="note">30-second previews from Apple Music. Press play: the whole site moves with the bass.</p>
     </div>
   </div>
 </section>
@@ -268,7 +268,7 @@ footer{background:#000;border-top:1px solid var(--line)}
   // ---------- live background: WebGL shader, Canvas 2D fallback ----------
   let cv = $("gl");
   const mouse = { x: innerWidth * .66, y: innerHeight * .35, tx: innerWidth * .66, ty: innerHeight * .35 };
-  const scale = .5; // half resolution: cheaper and naturally soft
+  let q = .5; // render scale: half resolution or less, cheaper and naturally soft
   let draw = null, resize = null;
 
   function startGL() {
@@ -321,7 +321,7 @@ void main(){
     draw = (t, sc) => {
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, t); gl.uniform1f(uB, bass);
       gl.uniform1f(uS, sc); gl.uniform1f(uF, flash);
-      gl.uniform2f(uM, mouse.x * scale, (innerHeight - mouse.y) * scale);
+      gl.uniform2f(uM, mouse.x * q, (innerHeight - mouse.y) * q);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     return true;
@@ -361,7 +361,7 @@ void main(){
         g.fillStyle = gl2; g.fillRect(x0, y - l.w * 6, x1 - x0, l.w * 12);
       });
       g.restore();
-      const mx = mouse.x * scale, my = mouse.y * scale, k = .7 + bass * 1.2;
+      const mx = mouse.x * q, my = mouse.y * q, k = .7 + bass * 1.2;
       const gr = g.createRadialGradient(mx, my, 0, mx, my, H * .45);
       gr.addColorStop(0, `rgba(255,255,255,${.35 * k * dim})`); gr.addColorStop(.15, `rgba(255,255,255,${.08 * k * dim})`); gr.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
@@ -375,16 +375,19 @@ void main(){
   }
 
   if (startGL() || start2D()) {
-    const size = () => { cv.width = Math.ceil(innerWidth * scale); cv.height = Math.ceil(innerHeight * scale); resize(); };
+    const size = () => { q = Math.min(q, innerWidth > 1600 ? .4 : .5); cv.width = Math.ceil(innerWidth * q); cv.height = Math.ceil(innerHeight * q); resize(); };
     addEventListener("resize", size); size();
-    let t0 = performance.now(), visible = true;
-    document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) requestAnimationFrame(frame); });
+    let t0 = performance.now(), visible = true, prev = 0, ft = 16;
+    document.addEventListener("visibilitychange", () => { visible = !document.hidden; prev = 0; if (visible) requestAnimationFrame(frame); });
     function frame(now) {
       if (!visible) return;
       if (!fine) { const k = now / 1000; mouse.tx = innerWidth * (.55 + .2 * Math.sin(k * .21)); mouse.ty = innerHeight * (.35 + .1 * Math.cos(k * .17)); }
       mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
       tickAudio();
       flash *= .9;
+      // adaptive quality: if frames get slow, render fewer pixels
+      if (prev) { ft += (now - prev - ft) * .05; if (now - t0 > 2500 && ft > 24 && q > .25) { q = Math.max(.25, q - .1); size(); ft = 16; } }
+      prev = now;
       draw(calm ? 20 : (now - t0) / 1000, Math.min(scrollY / innerHeight, 1));
       if (!calm) requestAnimationFrame(frame);
     }
@@ -477,7 +480,7 @@ void main(){
   const au = $("au"), seek = $("seek"), music = $("listening"), cover = $("cover"), ambi = $("ambi"), pp = $("pp"), artbox = $("artbox");
   const eqs = [...$("eq").children];
   const PLAY = '<path d="M7 4v16l13-8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-  let i = 0, first = true, actx = null, an = null, buf = null;
+  let i = 0, first = true, actx = null, an = null, buf = null, avg = 0, lastBeat = 0, lastB = "";
   const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:30";
   $("tracks").innerHTML = tracks.map(([t, a], k) =>
     `<li><button data-k="${k}"><span class="n">${k + 1}</span><span class="t">${esc(t)}<small>${esc(a)}</small></span><span class="d">0:30</span></button></li>`).join("");
@@ -504,7 +507,11 @@ void main(){
       target = .25 + .2 * Math.sin(performance.now() / 160);
     } else eqs.forEach(e => e.style.height = "2px");
     bass += (target - bass) * .25;
-    pp.style.setProperty("--b", bass.toFixed(3));
+    avg += (bass - avg) * .03;
+    const now = performance.now();
+    if (bass - avg > .28 && now - lastBeat > 280) { lastBeat = now; flash = Math.max(flash, .1 + bass * .08); }
+    const bv = bass.toFixed(2);
+    if (bv !== lastB) { lastB = bv; document.body.style.setProperty("--b", bv); }
   }
   
 
@@ -528,8 +535,8 @@ void main(){
   ambi.onload = () => ambi.classList.remove("out");
   const fail = () => { $("msg").textContent = "Previews can't play in this view. Open the song in Apple Music instead."; };
   const play = () => { wireAudio(); au.play().catch(fail); };
-  au.onplay = () => { music.classList.add("playing"); music.classList.remove("paused"); $("ppi").innerHTML = PAUSE; pp.setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
-  au.onpause = () => { music.classList.remove("playing"); music.classList.add("paused"); $("ppi").innerHTML = PLAY; pp.setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
+  au.onplay = () => { $("tagt").textContent = "Now playing · " + tracks[i][0] + " — " + tracks[i][1]; music.classList.add("playing"); music.classList.remove("paused"); $("ppi").innerHTML = PAUSE; pp.setAttribute("aria-label", "Pause"); $("state").textContent = "now playing · late builds"; };
+  au.onpause = () => { $("tagt").textContent = "Now building · Solara"; music.classList.remove("playing"); music.classList.add("paused"); $("ppi").innerHTML = PLAY; pp.setAttribute("aria-label", "Play"); $("state").textContent = "late builds · paused"; };
   au.onerror = () => { if (au.getAttribute("src")) fail(); };
   au.onloadedmetadata = () => { seek.max = au.duration || 30; $("dur").textContent = fmt(au.duration); };
   au.ontimeupdate = () => {
