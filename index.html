@@ -148,7 +148,7 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 
 /* marquee */
 .marq{overflow:hidden;padding:22px 0;border-block:1px solid var(--line);background:rgba(0,0,0,.55);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marq div{display:flex;width:max-content;animation:marq 70s linear infinite}
+.marq div{display:flex;width:max-content;animation:marq 40s linear infinite;will-change:transform}
 .marq span{font:400 clamp(56px,10vw,128px)/1 var(--goth);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);padding-right:.4em;white-space:nowrap}
 .marq span b{font-weight:400;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 calc(30px + var(--b,0)*50px) rgba(255,255,255,.55)}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -157,7 +157,8 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .dark{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88))}
 
 /* scroll reveal */
-.js .rv{opacity:0;filter:blur(12px);transform:translateY(32px);transition:opacity 1.4s var(--ease),filter 1.4s var(--ease),transform 1.4s var(--ease);transition-delay:var(--dl,0s)}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease);transition-delay:var(--dl,0s)}
+.js h2.rv,.js .big2.rv,.js .flogo.rv{filter:blur(8px)}   /* only headings and small things arrive blurred; big cards just rise */
 .js .rv.on{opacity:1;filter:none;transform:none}
 
 /* work */
@@ -573,11 +574,11 @@ html,body{overflow-x:clip}
         <div class="banner"><img id="dcBan" alt="" hidden><i></i><i></i></div><canvas class="fx" id="dcFx" aria-hidden="true"></canvas><canvas class="thorns" id="dcThorn" aria-hidden="true"></canvas>
         <div class="pc-body">
           <div class="ava"><img id="dcAva" alt="" hidden><span id="dcMono">c</span><img class="deco" id="dcDeco" alt="" hidden><b class="ring" id="dcRing"></b></div>
-          <div class="who"><b id="dcName">curio</b><span id="dcUser">on discord</span></div>
+          <div class="who"><b id="dcName">curio</b><span id="dcUser">@curiocrew on discord</span></div>
           <ul class="tags"><li>solara</li><li>curio studios</li><li>roblox dev</li><li>night owl</li></ul>
           <p class="state" id="dcState"><span class="light off"></span>Connecting…</p>
           <div class="about"><span>about me</span><p>Building Solara, an open world on Roblox, and CURIO, the crew that helps make it. Mostly up at night.</p></div>
-          <div class="act" id="dcAct" hidden><img id="dcArt" alt="" hidden><div><b id="dcActT"></b><span id="dcActS"></span><span class="bar2" id="dcBar" hidden><i id="dcBarI"></i></span></div><em id="dcTime"></em></div>
+          <div class="act" id="dcAct"><img id="dcArt" src="brand/icon180.png" alt=""><div><b id="dcActT">Playing Curio Studios</b><span id="dcActS">Building Solara</span><span class="bar2" id="dcBar" hidden><i id="dcBarI"></i></span></div><em id="dcTime"></em></div>
           <div class="btns"><a class="btn pri" href="https://discord.com/users/1532312057796624404" target="_blank" rel="noopener">Open profile</a><button class="btn" id="dcCopy" type="button">Copy ID</button></div>
         </div>
       </article>
@@ -657,6 +658,8 @@ html,body{overflow-x:clip}
   const fine = matchMedia("(pointer: fine)").matches;
   let bass = 0, flash = 0;
 
+  // every hover effect runs at most once per frame, with the newest pointer position
+  const rafMove = (el, fn) => { let ev = null; el.addEventListener("pointermove", e => { if (!ev) requestAnimationFrame(() => { const x = ev; ev = null; fn(x); }); ev = e; }, { passive: true }); };
   // ---------- live background: WebGL shader, Canvas 2D fallback ----------
   let cv = $("gl");
   const mouse = { x: innerWidth * .66, y: innerHeight * .35, tx: innerWidth * .66, ty: innerHeight * .35 };
@@ -783,14 +786,16 @@ void main(){
     function frame(now) {
       if (!visible) return;
       const off = scrollY > innerHeight;
-      if (lite && (off || now - lastScroll < 160)) { requestAnimationFrame(frame); return; } // lite: never draw while scrolling or off screen
-      const idle = off && au.paused;
-      const budget = idle ? 50 : lite ? 33 : 0;
+      tickAudio();   // the music-driven effects stay at full rate
+      const scrolling = now - lastScroll < 160;
+      if (lite && (off || scrolling)) { requestAnimationFrame(frame); return; } // lite: never draw while scrolling or off screen
+      // past the hero the background is a faint glow: draw it rarely, and not at all mid-scroll
+      const budget = off ? (scrolling ? 1e9 : 66) : lite ? 33 : 0;
       if (now - lastDraw < budget) { requestAnimationFrame(frame); return; }
+      const idle = off;
       lastDraw = now;
       if (!fine) { const k = now / 1000; mouse.tx = innerWidth * (.55 + .2 * Math.sin(k * .21)); mouse.ty = innerHeight * (.35 + .1 * Math.cos(k * .17)); }
       mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
-      tickAudio();
       flash *= .9;
       // adaptive quality: if frames get slow, render fewer pixels
       if (prev) { ft += (now - prev - ft) * .05; if (!idle && budget === 0 && now - t0 > 2500 && ft > 24 && q > .2) { q = Math.max(.2, q - .1); size(); ft = 16; } }
@@ -879,7 +884,7 @@ void main(){
   $("h1").addEventListener("animationend", e => e.target.classList?.contains("w") && e.target.classList.add("done"));
 
   // ---------- marquee ----------
-  $("marq").innerHTML = "<span><b>solara</b> · curio · asset studio · command centre · </span>".repeat(4);
+  $("marq").innerHTML = "<span><b>solara</b> · curio · asset studio · command centre · </span>".repeat(2);
 
   // ---------- projects ----------
   $("list").innerHTML = work.map(([t, d, s, on], k) =>
@@ -903,7 +908,7 @@ void main(){
   document.querySelectorAll(".row").forEach(r => {
     const b = r.querySelector("b"), word = b.dataset.t;
     r.addEventListener("pointerenter", () => scramble(b, word, 800));
-    r.addEventListener("pointermove", e => { const rc = r.getBoundingClientRect(); r.style.setProperty("--mx", ((e.clientX - rc.left) / rc.width * 100) + "%"); });
+    rafMove(r, e => { const rc = r.getBoundingClientRect(); r.style.setProperty("--mx", ((e.clientX - rc.left) / rc.width * 100) + "%"); });
   });
 
   // ---------- reveal ----------
@@ -912,7 +917,7 @@ void main(){
 
   // ---------- solara gallery: light follows the cursor, click opens it big ----------
   const lb = $("lb"), lbimg = $("lbimg");
-  document.querySelectorAll(".shot,.link").forEach(el => el.addEventListener("pointermove", e => {
+  document.querySelectorAll(".shot,.link").forEach(el => rafMove(el, e => {
     const r = el.getBoundingClientRect();
     el.style.setProperty("--sx", (e.clientX - r.left) + "px"); el.style.setProperty("--sy", (e.clientY - r.top) + "px");
   }));
@@ -941,7 +946,7 @@ void main(){
       raf3 = (Math.abs(tx - cx) + Math.abs(ty - cy) > .002) ? requestAnimationFrame(pose) : 0;
     };
     const kick = () => { if (!raf3) raf3 = requestAnimationFrame(pose); };
-    map.addEventListener("pointermove", e => {
+    rafMove(map, e => {
       const r = map.getBoundingClientRect();
       tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1;
       const plate = map.querySelector(".plate");
@@ -1049,7 +1054,7 @@ void main(){
       // camera: slow orbit, drag to turn, the cursor leans it
       let theta = -.35, phi = .78, dist = 14.5, vel = .035, drag = null, lean = { x: 0, y: 0 }, leanT = { x: 0, y: 0 }, visible = false;
       cv3.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, t: theta, p: phi }; cv3.setPointerCapture(e.pointerId); });
-      cv3.addEventListener("pointermove", e => {
+      rafMove(cv3, e => {
         const r = cv3.getBoundingClientRect();
         leanT.x = (e.clientX - r.left) / r.width - .5; leanT.y = (e.clientY - r.top) / r.height - .5;
         if (drag) { theta = drag.t - (e.clientX - drag.x) * .006; phi = Math.min(1.25, Math.max(.35, drag.p - (e.clientY - drag.y) * .004)); }
@@ -1121,7 +1126,7 @@ void main(){
   // ---------- find me: live Discord (Lanyard) and Roblox (synced daily into data/roblox.json) ----------
   const DISCORD = "1532312057796624404";
   const tiltCard = el => {
-    el.addEventListener("pointermove", e => {
+    rafMove(el, e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       el.style.setProperty("--sx", (e.clientX - r.left) + "px"); el.style.setProperty("--sy", (e.clientY - r.top) + "px");
       if (!calm) { el.style.setProperty("--ry", ((x - .5) * 10).toFixed(2) + "deg"); el.style.setProperty("--rx", ((.5 - y) * 8).toFixed(2) + "deg"); }
@@ -1226,6 +1231,7 @@ void main(){
     if (lt && st === "offline") lt.classList.add("off");
   }).catch(() => {}));
 
+  const SHOW_AVATAR = false;   // the Discord avatar is a photo: off until the owner says otherwise
   const dc = $("dc"), STATE = { online: "Online", idle: "Away", dnd: "Do not disturb", offline: "Offline" };
   let act = null;
   const ago = ms => { const s0 = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s0 / 3600), m = Math.floor(s0 / 60) % 60, sec = s0 % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0"); };
@@ -1233,7 +1239,8 @@ void main(){
     if (!d) { // not connected to Lanyard yet
       dc.className = dc.className.replace(/ st-\w+/g, "");
       $("dcState").innerHTML = '<span class="light off"></span>Message me on Discord';
-      $("dcAct").hidden = true; act = null; return;
+      $("dcArt").src = "brand/icon180.png"; $("dcArt").hidden = false; $("dcActT").textContent = "Playing Curio Studios"; $("dcActS").textContent = "Building Solara"; $("dcBar").hidden = true; $("dcTime").textContent = "";
+      $("dcAct").hidden = false; act = null; return;
     }
     const u = d.discord_user, st = d.discord_status || "offline";
     dc.className = dc.className.replace(/ st-\w+/g, "") + " st-" + st;
@@ -1241,7 +1248,7 @@ void main(){
     $("dcUser").textContent = "@" + u.username + " on discord";
     const deco = u.avatar_decoration_data && u.avatar_decoration_data.asset;
     if (deco) { const dd = $("dcDeco"); dd.src = `https://cdn.discordapp.com/avatar-decoration-presets/${deco}.png?size=240&passthrough=true`; dd.hidden = false; }
-    if (u.avatar) { const a = $("dcAva"); a.src = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`; a.hidden = false; $("dcMono").hidden = true; }
+    if (u.avatar && SHOW_AVATAR) { const a = $("dcAva"); a.src = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=256`; a.hidden = false; $("dcMono").hidden = true; }
     $("dcState").innerHTML = `<span class="light${st === "offline" ? " off" : ""}"></span>` + STATE[st];
     const sp = d.listening_to_spotify && d.spotify;
     const game = (d.activities || []).find(x => x.type === 0) || (d.activities || []).find(x => x.type !== 4 && x.type !== 2);
@@ -1251,7 +1258,8 @@ void main(){
       $("dcActT").textContent = sp.song; $("dcActS").textContent = "by " + sp.artist; $("dcBar").hidden = false;
     } else if (game) {
       act = { kind: "game", start: game.timestamps && game.timestamps.start };
-      $("dcArt").hidden = true;
+      const li = game.assets && game.assets.large_image;
+      $("dcArt").src = !li ? "brand/icon180.png" : li.startsWith("mp:") ? "https://media.discordapp.net/" + li.slice(3) : `https://cdn.discordapp.com/app-assets/${game.application_id}/${li}.png`; $("dcArt").hidden = false;
       $("dcActT").textContent = "Playing " + game.name; $("dcActS").textContent = [game.details, game.state].filter(Boolean).join(" · "); $("dcBar").hidden = true;
     } else act = null;
     $("dcAct").hidden = !act; tick();
@@ -1427,12 +1435,12 @@ void main(){
 
   if (!calm && fine) {
     const wrap = pp.parentElement;
-    wrap.addEventListener("pointermove", e => {
+    rafMove(wrap, e => {
       const r = pp.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
       pp.style.transform = Math.hypot(x, y) < 90 ? `translate(${x * .25}px,${y * .25}px) scale(1.05)` : "";
     });
     wrap.addEventListener("pointerleave", () => pp.style.transform = "");
-    artbox.addEventListener("pointermove", e => {
+    rafMove(artbox, e => {
       const r = artbox.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       artbox.style.setProperty("--ry", ((x - .5) * 14) + "deg"); artbox.style.setProperty("--rx", ((.5 - y) * 14) + "deg");
       artbox.style.setProperty("--gx", x * 100 + "%"); artbox.style.setProperty("--gy", y * 100 + "%");
