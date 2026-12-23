@@ -1,0 +1,126 @@
+{
+ "w": 2000,
+ "h": 1335,
+ "labels": [
+  {
+   "name": "Mainland Connection",
+   "kind": "rural",
+   "x": 9.14,
+   "y": 15.04
+  },
+  {
+   "name": "Solara Mountains",
+   "kind": "highland",
+   "x": 36.75,
+   "y": 9.74
+  },
+  {
+   "name": "Solara Military Installation",
+   "kind": "military",
+   "x": 30.33,
+   "y": 24.18
+  },
+  {
+   "name": "Northridge Forest",
+   "kind": "forest",
+   "x": 52.17,
+   "y": 23.22
+  },
+  {
+   "name": "Silverlake",
+   "kind": "lake",
+   "x": 47.19,
+   "y": 32.36
+  },
+  {
+   "name": "Miramar Heights",
+   "kind": "ridge-residential",
+   "x": 32.42,
+   "y": 36.45
+  },
+  {
+   "name": "Riverside",
+   "kind": "river-town",
+   "x": 15.56,
+   "y": 36.69
+  },
+  {
+   "name": "Solara Bay",
+   "kind": "urban-reserve",
+   "x": 62.12,
+   "y": 46.56
+  },
+  {
+   "name": "Solara International Airport",
+   "kind": "airport",
+   "x": 75.93,
+   "y": 31.4
+  },
+  {
+   "name": "Eastfield Industrial Zone",
+   "kind": "industrial",
+   "x": 80.75,
+   "y": 43.19
+  },
+  {
+   "name": "Grand Harbor",
+   "kind": "port",
+   "x": 79.14,
+   "y": 53.54
+  },
+  {
+   "name": "Palmview Suburbs",
+   "kind": "suburban-reserve",
+   "x": 33.06,
+   "y": 49.69
+  },
+  {
+   "name": "Pinecrest Farms",
+   "kind": "agricultural",
+   "x": 14.76,
+   "y": 49.69
+  },
+  {
+   "name": "Westhaven",
+   "kind": "rural-town",
+   "x": 19.41,
+   "y": 66.29
+  },
+  {
+   "name": "Los Alamos Rural District",
+   "kind": "agricultural",
+   "x": 33.86,
+   "y": 61.0
+  },
+  {
+   "name": "Old Coral",
+   "kind": "coastal-town",
+   "x": 36.75,
+   "y": 73.75
+  },
+  {
+   "name": "Pueblo de la Costa",
+   "kind": "hillside-village",
+   "x": 54.58,
+   "y": 57.63
+  },
+  {
+   "name": "Solara Wetlands",
+   "kind": "wetland",
+   "x": 55.06,
+   "y": 70.38
+  },
+  {
+   "name": "Suncoast Beach Village",
+   "kind": "beach-village",
+   "x": 72.88,
+   "y": 70.86
+  },
+  {
+   "name": "Solara Keys",
+   "kind": "islands",
+   "x": 88.13,
+   "y": 77.36
+  }
+ ]
+}
