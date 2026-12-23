@@ -146,8 +146,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
     <div class="art"><div class="ph">late builds</div><img id="cover" alt="" hidden></div>
     <div>
       <div class="now"><span class="eq"><span></span><span></span><span></span><span></span></span><span id="state">late builds · on repeat while building</span></div>
-      <h3 id="ttl">nightcall</h3>
-      <p id="art">Kavinsky</p>
+      <h3 id="ttl">talk</h3>
+      <p id="art">Yeat</p>
       <div class="ctl">
         <button id="prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
         <button id="pp" aria-label="Play"><svg viewBox="0 0 24 24" id="ppi"><path d="M7 4v16l13-8z"/></svg></button>
@@ -157,7 +157,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
       <p class="msg" id="msg"></p>
       <ol id="tracks"></ol>
       <a class="open" id="am" href="https://music.apple.com/" target="_blank" rel="noopener">Full song in Apple Music</a>
-      <p class="note">30-second previews from Apple Music. Sample playlist, until the real one is in.</p>
+      <p class="note">30-second previews from Apple Music.</p>
     </div>
   </div>
 </section>
@@ -174,11 +174,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
     ["Command centre", "The control room where every agent, job and build is watched from one screen.", "Running", false]
   ];
   const tracks = [
-    ["Nightcall", "Kavinsky", "https://music.apple.com/us/album/nightcall/1442447952?i=1442447970", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/45/fb/d245fbf9-8570-fdc0-5e6b-aa528c130486/mzaf_11947081694159530687.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c1/2d/fe/c12dfe8f-cdf6-e179-d69a-8ec35f760266/00602537248681.rgb.jpg/600x600bb.jpg"],
-    ["Midnight City", "M83", "https://music.apple.com/us/album/midnight-city/1674216738?i=1674217008", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/a2/d3/74a2d361-c6bb-9880-a8d1-d999833d2891/mzaf_15783493292556356203.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/73/c6/ed/73c6edb3-924c-27f0-28f8-1470906d6780/cover.jpg/600x600bb.jpg"],
-    ["Intro", "The xx", "https://music.apple.com/us/album/intro/1850810462?i=1850810463", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/1d/e9/4a1de930-f0f2-484c-eea9-7d46bcd89de8/mzaf_11582686532983847296.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/44/8e/28448e14-19be-438b-bc9b-8c1d3f68f578/609008295069.png/600x600bb.jpg"],
-    ["Space Song", "Beach House", "https://music.apple.com/us/album/space-song/997913392?i=997914096", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/61/14/416114cc-282e-4c76-2808-a3eb9c3f973d/mzaf_6665874998714897722.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/09/e0/d5/09e0d559-0682-f0f0-5e0c-3cd11e3114fd/beachhouse_depressioncherry_2400_300.jpg/600x600bb.jpg"],
-    ["Retrograde", "James Blake", "https://music.apple.com/us/album/retrograde/1440871055?i=1440871816", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/5b/8a/6a5b8a0f-cdbe-a458-36d2-e1ad37a7cba9/mzaf_17648106273827747879.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/2a/d7/d8/2ad7d8cd-2ab6-d08c-5490-2704c10ca2bc/00602537351374.rgb.jpg/600x600bb.jpg"]
+    ["Talk", "Yeat", "https://music.apple.com/us/album/talk/1642621828?i=1642621833", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/48/73/91/487391d0-288c-f252-3355-98dd94c03681/mzaf_6130292377870564752.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/ca/43/94ca4305-10af-1610-a877-63f5516bca3c/22UMGIM91368.rgb.jpg/600x600bb.jpg"],
+    ["Out thë way", "Yeat", "https://music.apple.com/us/album/out-th%C3%AB-way/1643750030?i=1643750054", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/aa/6d/c4aa6dad-e535-3a02-07a9-1b4a275894b9/mzaf_13055046165843584032.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/71/3e/09/713e09f5-0c2a-90f2-7f5a-f84e98b90ff4/22UMGIM91368.rgb.jpg/600x600bb.jpg"],
+    ["Rich Minion", "Yeat", "https://music.apple.com/us/album/rich-minion/1629795061?i=1629795063", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/55/a5/f655a5b3-79be-ae1c-2bb0-438d384a8498/mzaf_14861043410836159598.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/3f/b8/cf/3fb8cf54-c3dc-3980-8b57-716bb3383078/579.jpg/600x600bb.jpg"],
+    ["Monëy so big", "Yeat", "https://music.apple.com/us/album/mon%C3%ABy-so-big/1675399408?i=1675399628", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/40/03/394003bc-ab92-bfd4-2604-f94e31695536/mzaf_3737952009789400677.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0c/6e/3c/0c6e3cd4-3eb0-b5b6-244c-64a696b49898/808391127425_Cover.jpg/600x600bb.jpg"],
+    ["Poppin", "Yeat", "https://music.apple.com/us/album/poppin/1609701608?i=1609701616", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d0/06/12/d006126a-7dd6-60bc-867d-4193183c04a2/mzaf_7095381087557268799.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/88/cd/3a88cd17-80cf-9933-7ae5-285922c1e172/22UMGIM15568.rgb.jpg/600x600bb.jpg"],
+    ["Breathe", "Yeat", "https://music.apple.com/us/album/breathe/1731044406?i=1731044409", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/53/86/5553866b-f1d4-4ffb-6574-d87e042d41d8/mzaf_5460501351972597060.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/4a/01/754a01bd-d381-6d36-e549-f4094e4e5198/24UMGIM13665.rgb.jpg/600x600bb.jpg"],
+    ["If We Being Rëal", "Yeat", "https://music.apple.com/us/album/if-we-being-r%C3%ABal/1731044406?i=1731044712", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/a1/30/11a1301e-6797-6efb-fc78-39f992949192/mzaf_11878529847244159302.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/75/4a/01/754a01bd-d381-6d36-e549-f4094e4e5198/24UMGIM13665.rgb.jpg/600x600bb.jpg"],
+    ["GONE 4 A MIN", "Yeat", "https://music.apple.com/us/album/gone-4-a-min/1775512093?i=1775512969", "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/09/6c/b8096c7a-90f3-4697-94a9-f9cd48abf89f/mzaf_9588286112720687939.plus.aac.p.m4a", "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ba/fd/e3/bafde3ca-baf0-8f9f-9c74-6b63f16db7a5/24UM1IM01097.rgb.jpg/600x600bb.jpg"]
   ];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
