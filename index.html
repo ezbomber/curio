@@ -169,6 +169,25 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .fact ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fact li{display:flex;flex-direction:column;color:var(--dim);font-size:14px}
 .fact strong{font:400 52px/1 var(--goth);color:#fff;text-shadow:0 0 20px rgba(255,255,255,.3)}
+/* map in 3D: lies back like a chart on a table, rises as it scrolls in, tilts toward the cursor */
+.gal{perspective:1700px;perspective-origin:50% 30%}
+.shot.map{overflow:visible;background:none;box-shadow:none;transform-style:preserve-3d;transform:rotateX(var(--rx,28deg)) rotateY(var(--ry,0deg));transform-origin:50% 60%;will-change:transform}
+.shot.map .plate{position:absolute;inset:0;overflow:hidden;background:#050505;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 60px 120px -20px #000,0 0 80px -10px rgba(255,255,255,.08)}
+.shot.map .plate img{position:absolute;inset:0;width:100%;height:100%}
+.shot.map .plate::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 380px at var(--sx,50%) var(--sy,40%),rgba(255,255,255,.14),transparent 70%);mix-blend-mode:screen;opacity:.8;pointer-events:none}
+.shot.map::before,.shot.map::after{display:none}
+.shot.map .pins{transform:translateZ(1px);transform-style:preserve-3d}
+.shot.map .pin{transform:translate(-50%,-100%);flex-direction:column-reverse;gap:0;transform-style:preserve-3d}
+.shot.map .pin i{position:relative;margin-top:-3px}
+.shot.map .pin.on i::before{content:"";position:absolute;left:50%;bottom:3px;width:1px;height:var(--beam,46px);transform:translateX(-50%);background:linear-gradient(transparent,rgba(255,255,255,.85));box-shadow:0 0 8px rgba(255,255,255,.5)}
+.shot.map .pin.on em{margin-bottom:calc(var(--beam,46px) + 2px)}
+.shot.map .pin em{margin-bottom:8px}
+.shot.map .pin.on{transform:translate(-50%,-100%) translateZ(26px)}
+.shot.map figcaption{transform:translateZ(60px);bottom:-8px;left:-6px}
+.shot.map figcaption b{text-shadow:0 0 30px #000,0 0 60px #000}
+.lite .shot.map .plate::after{display:none}
+.js .shot.map.rv,.js .shot.map.rv.on{transform:rotateX(var(--rx,28deg)) rotateY(var(--ry,0deg));transition:opacity 1.4s var(--ease),filter 1.4s var(--ease)}
+.js .shot.map.rv.on{filter:none}
 .lb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:4vmin;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
 .lb img{max-width:100%;max-height:86vh;box-shadow:0 0 0 1px var(--line),0 40px 120px #000;transform:scale(.96);transition:transform .8s var(--ease)}
@@ -286,7 +305,7 @@ footer{background:#000;border-top:1px solid var(--line)}
     <h2 class="rv">a look inside solara</h2>
     <p class="wip rv"><span class="light"></span>Work in progress · straight from the build</p>
     <div class="gal">
-      <figure class="shot map wide rv" data-full="img/map.jpg"><img src="img/map.jpg" alt="Map of Solara: the island's coast, mountains, lakes and highway, drawn from the game's own terrain" loading="lazy" decoding="async" width="2000" height="1335"><div class="pins" aria-hidden="true"><span class="pin" style="left:9.14%;top:15.04%"><i></i><em>mainland connection</em></span><span class="pin on" style="left:36.75%;top:9.74%"><i></i><em>solara mountains</em></span><span class="pin" style="left:30.33%;top:24.18%"><i></i><em>solara military installation</em></span><span class="pin" style="left:52.17%;top:23.22%"><i></i><em>northridge forest</em></span><span class="pin on" style="left:47.19%;top:32.36%"><i></i><em>silverlake</em></span><span class="pin" style="left:32.42%;top:36.45%"><i></i><em>miramar heights</em></span><span class="pin on" style="left:15.56%;top:36.69%"><i></i><em>riverside</em></span><span class="pin on" style="left:62.12%;top:46.56%"><i></i><em>solara bay</em></span><span class="pin on" style="left:75.93%;top:31.4%"><i></i><em>solara international airport</em></span><span class="pin" style="left:80.75%;top:43.19%"><i></i><em>eastfield industrial zone</em></span><span class="pin on" style="left:79.14%;top:53.54%"><i></i><em>grand harbor</em></span><span class="pin" style="left:33.06%;top:49.69%"><i></i><em>palmview suburbs</em></span><span class="pin" style="left:14.76%;top:49.69%"><i></i><em>pinecrest farms</em></span><span class="pin on" style="left:19.41%;top:66.29%"><i></i><em>westhaven</em></span><span class="pin" style="left:33.86%;top:61.0%"><i></i><em>los alamos rural district</em></span><span class="pin" style="left:36.75%;top:73.75%"><i></i><em>old coral</em></span><span class="pin" style="left:54.58%;top:57.63%"><i></i><em>pueblo de la costa</em></span><span class="pin" style="left:55.06%;top:70.38%"><i></i><em>solara wetlands</em></span><span class="pin" style="left:72.88%;top:70.86%"><i></i><em>suncoast beach village</em></span><span class="pin on" style="left:88.13%;top:77.36%"><i></i><em>solara keys</em></span></div><figcaption><b>the map</b><span>Drawn from Solara's own terrain. Twenty districts, one island.</span></figcaption></figure>
+      <figure class="shot map wide rv" id="map3d" data-full="img/map.jpg"><div class="plate"><img src="img/map.jpg" alt="Map of Solara: the island's coast, mountains, lakes and highway, drawn from the game's own terrain" loading="lazy" decoding="async" width="2000" height="1335"></div><div class="pins" aria-hidden="true"><span class="pin" style="left:9.14%;top:15.04%"><i></i><em>mainland connection</em></span><span class="pin on" style="left:36.75%;top:9.74%"><i></i><em>solara mountains</em></span><span class="pin" style="left:30.33%;top:24.18%"><i></i><em>solara military installation</em></span><span class="pin" style="left:52.17%;top:23.22%"><i></i><em>northridge forest</em></span><span class="pin on" style="left:47.19%;top:32.36%"><i></i><em>silverlake</em></span><span class="pin" style="left:32.42%;top:36.45%"><i></i><em>miramar heights</em></span><span class="pin on" style="left:15.56%;top:36.69%"><i></i><em>riverside</em></span><span class="pin on" style="left:62.12%;top:46.56%"><i></i><em>solara bay</em></span><span class="pin on" style="left:75.93%;top:31.4%"><i></i><em>solara international airport</em></span><span class="pin" style="left:80.75%;top:43.19%"><i></i><em>eastfield industrial zone</em></span><span class="pin on" style="left:79.14%;top:53.54%"><i></i><em>grand harbor</em></span><span class="pin" style="left:33.06%;top:49.69%"><i></i><em>palmview suburbs</em></span><span class="pin" style="left:14.76%;top:49.69%"><i></i><em>pinecrest farms</em></span><span class="pin on" style="left:19.41%;top:66.29%"><i></i><em>westhaven</em></span><span class="pin" style="left:33.86%;top:61.0%"><i></i><em>los alamos rural district</em></span><span class="pin" style="left:36.75%;top:73.75%"><i></i><em>old coral</em></span><span class="pin" style="left:54.58%;top:57.63%"><i></i><em>pueblo de la costa</em></span><span class="pin" style="left:55.06%;top:70.38%"><i></i><em>solara wetlands</em></span><span class="pin" style="left:72.88%;top:70.86%"><i></i><em>suncoast beach village</em></span><span class="pin on" style="left:88.13%;top:77.36%"><i></i><em>solara keys</em></span></div><figcaption><b>the map</b><span>Drawn from Solara's own terrain. Twenty districts, one island.</span></figcaption></figure>
       <figure class="shot rv" data-full="img/house.jpg"><img src="img/house.jpg" alt="Riverside house with a tin roof and a porch" loading="lazy" decoding="async" width="1200" height="792"><figcaption><b>riverside</b><span>The first house. Every part modelled.</span></figcaption></figure>
       <div class="fact rv" style="--dl:.1s"><b>riverside</b><p>The first town, laid out on the map's river bend.</p><ul><li><strong>67</strong>buildings</li><li><strong>55</strong>houses</li><li><strong>11</strong>shops</li><li><strong>1</strong>church</li></ul></div>
     </div>
@@ -566,6 +585,34 @@ void main(){
   const shut = () => lb.classList.remove("open");
   lb.addEventListener("click", shut);
   addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+
+  // ---------- the map in 3D ----------
+  const map = $("map3d");
+  if (map && !calm) {
+    let cx = 0, cy = 0, tx = 0, ty = 0, on = false, raf3 = 0;
+    const pose = () => {
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      const r = map.getBoundingClientRect();
+      const p = Math.min(Math.max((innerHeight - r.top) / (innerHeight * .9), 0), 1); // 0 = just below, 1 = in view
+      const base = lite ? 10 : 34 - 26 * (1 - (1 - p) ** 3);
+      map.style.setProperty("--rx", (base - cy * 9).toFixed(2) + "deg");
+      map.style.setProperty("--ry", (cx * 11).toFixed(2) + "deg");
+      raf3 = (Math.abs(tx - cx) + Math.abs(ty - cy) > .002) ? requestAnimationFrame(pose) : 0;
+    };
+    const kick = () => { if (!raf3) raf3 = requestAnimationFrame(pose); };
+    map.addEventListener("pointermove", e => {
+      const r = map.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1;
+      const plate = map.querySelector(".plate");
+      plate.style.setProperty("--sx", (e.clientX - r.left) + "px"); plate.style.setProperty("--sy", (e.clientY - r.top) + "px");
+      kick();
+    });
+    map.addEventListener("pointerleave", () => { tx = ty = 0; kick(); });
+    if (!lite) addEventListener("scroll", kick, { passive: true });
+    // beams of different heights so the posts don't line up
+    map.querySelectorAll(".pin.on").forEach((p, k) => p.style.setProperty("--beam", (34 + (k * 17) % 40) + "px"));
+    kick();
+  }
 
   // ---------- find me: fill these in and the section shows itself ----------
   const socials = [
