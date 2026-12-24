@@ -102,14 +102,37 @@ class IPC:
         return self.send(1, {"cmd": "SET_ACTIVITY", "args": {"pid": os.getpid(), "activity": act}, "nonce": str(uuid.uuid4())})
 
 
-def build(state: str, since: int) -> dict:
+ART = SITE + "brand/rp/"
+MODES = {   # what's showing -> (small icon, its hover text)
+    "in Roblox Studio": ("studio", "Roblox Studio"),
+    "modelling in Blender": ("blender", "Blender"),
+    "with CURIO": ("curio", "CURIO, the AI crew"),
+    "planning the world": ("plan", "Planning Solara"),
+}
+
+
+def latest_log() -> str | None:
+    """The newest devlog title on the site, so the activity carries the latest news."""
+    import re
+    try:
+        m = re.search(r'<li class="lg[^"]*"[^>]*><time>[^<]*</time><b>([^<]+)</b>', (Path(__file__).resolve().parents[1] / "index.html").read_text())
+        return m.group(1).replace("&#39;", "'").replace("&amp;", "&") if m else None
+    except OSError:
+        return None
+
+
+def build(state: str, since: int, beat: int) -> dict:
+    news = latest_log()
+    lines = ["Building Solara", "Solara · 20 districts, one island"] + (["Latest: " + news] if news else [])
+    icon, icon_text = MODES.get(state, MODES["planning the world"])
     return {
-        "details": "Building Solara",
+        "type": 0,
+        "details": lines[beat % len(lines)][:128],
         "state": state,
         "timestamps": {"start": since},
-        "assets": {"large_image": "curio", "large_text": "Curio Studios Interactive",
-                   "small_image": "solara", "small_text": "Solara · an open world on Roblox"},
-        "buttons": [{"label": "Enter the site", "url": SITE}, {"label": "Roblox profile", "url": ROBLOX}],
+        "assets": {"large_image": ART + "large.png", "large_text": "Curio Studios Interactive",
+                   "small_image": ART + icon + ".png", "small_text": icon_text},
+        "buttons": [{"label": "Enter Solara", "url": SITE}, {"label": "Roblox profile", "url": ROBLOX}],
     }
 
 
@@ -133,14 +156,19 @@ def main() -> None:
         if once:
             raise SystemExit("no Application ID yet: put it in ~/.curio/discord_app_id")
         time.sleep(30); cid = client_id()
-    since, last, ipc = int(time.time()), None, None
+    since, last, ipc, beat, turned = int(time.time()), None, None, 0, time.time()
     while True:
         try:
             if ipc is None:
                 ipc = IPC(cid); ipc.connect()
             st = doing()
-            if st != last:
-                act = build(st, since)
+            rotate = time.time() - turned > 240          # the second line changes every 4 minutes
+            if st != last or rotate:
+                if st != last and last is not None:
+                    since = int(time.time())             # the timer counts this task, not the whole day
+                if rotate:
+                    beat += 1; turned = time.time()
+                act = build(st, since, beat)
                 ipc.activity(act); last = st
                 print(time.strftime("%H:%M"), "Discord activity:", act["details"], "·", st, flush=True)
             if once:
