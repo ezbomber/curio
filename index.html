@@ -557,16 +557,16 @@ html,body{overflow-x:clip}
     <h2 class="rv">curio</h2>
     <div class="cu">
       <div>
-        <p class="cu-lede rv">The AI I'm building to make Solara with me. It remembers every decision, checks other AIs' work against my rules, and is learning my eye for what looks right. It earns the right to act on its own, one kind of decision at a time.</p>
+        <p class="cu-lede rv">Our in-house studio software. Every building in Solara goes through it: measured, checked against the studio's rules and compared with its last version, before it gets my sign-off.</p>
         <div class="cu-parts">
-          <div class="cu-p rv" style="--dl:.05s"><strong data-n="6463">0</strong><b>remembers</b><span>records of the studio, learned by its own model, on my own machine</span></div>
-          <div class="cu-p rv" style="--dl:.1s"><strong data-n="52">0</strong><b>my law</b><span>rules in my own words; every answer from another AI is checked against them</span></div>
-          <div class="cu-p rv" style="--dl:.15s"><strong data-n="37">0</strong><b>learning my eye</b><span>versions of Solara's buildings it's learning to judge the way I do</span></div>
-          <div class="cu-p rv" style="--dl:.2s"><strong>earned</strong><b>not given</b><span>it predicts my calls in secret first; only a proven record lets it act</span></div>
+          <div class="cu-p rv" style="--dl:.05s"><strong data-n="12">0</strong><b>checks</b><span>on every build: detail, depth, colour, collision, part budget. It ships only when they pass</span></div>
+          <div class="cu-p rv" style="--dl:.1s"><strong data-n="4000">0</strong><b>MB, hard cap</b><span>server memory for the whole world: nothing that would make the game lag gets in</span></div>
+          <div class="cu-p rv" style="--dl:.15s"><strong data-n="5">0</strong><b>versions</b><span>of Main Street so far, each one compared with the last: what got better, what didn't</span></div>
+          <div class="cu-p rv" style="--dl:.2s"><strong>signed</strong><b>off by hand</b><span>nothing reaches the game until I've looked at it and said yes</span></div>
         </div>
-        <p class="cu-note rv">Numbers as of 24 dec. Honest about it: it quotes and checks today; it doesn't reason on its own yet.</p>
+        <p class="cu-note rv">Numbers as of 24 dec. CURIO uses AI tools for building, checking and search. Every build in Solara is directed and approved by us.</p>
       </div>
-      <div class="cu-term rv" id="cuTerm" aria-label="CURIO answering a question"><div class="bar"><i></i><i></i><i></i></div><div id="cuOut"></div></div>
+      <div class="cu-term rv" id="cuTerm" aria-label="CURIO checking a build"><div class="bar"><i></i><i></i><i></i></div><div id="cuOut"></div></div>
     </div>
   </div>
 </section>
@@ -1137,9 +1137,10 @@ void main(){
     const run = el => { const n = +el.dataset.n, t0 = performance.now(), D = 1600;
       const f = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(n * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); };
       if (calm) el.textContent = n.toLocaleString("en-US"); else requestAnimationFrame(f); };
-    const lines = [["q", "> what's the server memory budget for solara?"], ["a", "4,000 MB total, set 8 dec."], ["src", "  (standing note · server memory budget)"],
-      ["q", "> claude says: let's rent a gpu for tonight"], ["ok", "✗ breaks your law: no paid GPU rental without your approval"], ["src", "  (you, 23 dec)"],
-      ["q", "> which of these two houses is better?"], ["a", "learning: 37 versions to judge the way you do"]];
+    const lines = [["q", "> curio check main-street v5"], ["a", "2,923 parts · 0 meshes · 7% collide"], ["a", "✓ 12 / 12 checks · 8 / 8 shops pass"],
+      ["src", "  vs v4: thin parts 282 → 5 · trim sizes 19 → 5"],
+      ["q", "> curio check main-street v3"], ["ok", "✗ 8 / 12: flat wood colour, hair-thin parts, opaque glass"], ["src", "  (fixed in v4)"],
+      ["q", "> curio ship main-street v5"], ["a", "waiting for your sign-off"]];
     const out = document.getElementById("cuOut");
     const type = async () => {
       for (const [c, t] of lines) {
