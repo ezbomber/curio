@@ -1380,7 +1380,7 @@ void main(){
   const SPIN = [{ translate: "0 0", scale: "1" }, { translate: "0 -26px", scale: "-1 1.03", offset: .45 }, { translate: "0 0", scale: "1" }];
   let beats = 0, rawNow = 0, fastE = 0, lastStep = 0;
   function dance(gap, hit) {
-    if (calm || !dancers.length) return;
+    if (true || calm || !dancers.length) return;   // dancing switched off (owner, 24 Dec)
     beats++; window.__beats = beats;
     const dur = Math.min(Math.max(gap * .85, 260), 520);
     document.body.classList.add("groove");
