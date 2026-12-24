@@ -211,6 +211,26 @@ nav div a:hover,nav div a:focus-visible{color:#fff;text-shadow:0 0 14px rgba(255
 .fact ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fact li{display:flex;flex-direction:column;color:var(--dim);font-size:14px}
 .fact strong{font:400 52px/1 var(--goth);color:#fff;text-shadow:0 0 20px rgba(255,255,255,.3)}
+
+/* CURIO: the AI I'm building */
+.cu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cu-lede{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:46ch;margin:0 0 28px}
+.cu-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cu-p{padding:20px 22px;border:1px solid var(--line);background:rgba(255,255,255,.015);position:relative;overflow:hidden}
+.cu-p::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 120px at var(--mx,50%) 0,rgba(255,255,255,.07),transparent 70%);opacity:0;transition:opacity .6s}
+.cu-p:hover::before{opacity:1}
+.cu-p strong{display:block;font:400 46px/1 var(--goth);color:#fff;text-shadow:0 0 20px rgba(255,255,255,.28)}
+.cu-p b{display:block;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:12px 0 6px;color:#fff}
+.cu-p span{color:var(--dim);font-size:14px;line-height:1.5}
+.cu-term{border:1px solid var(--line);background:#050505;font:13px/1.65 var(--mono);padding:18px 20px;min-height:290px;position:relative}
+.cu-term::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.cu-term .bar{display:flex;gap:6px;margin-bottom:14px}.cu-term .bar i{width:8px;height:8px;border-radius:50%;background:#2a2a2a}
+.cu-term .q{color:#fff}.cu-term .a{color:#bdbdbd}.cu-term .src{color:#6f6f6f}.cu-term .ok{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.5)}
+.cu-term .cur{display:inline-block;width:8px;height:15px;background:#fff;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cu-note{color:var(--dim);font-size:13px;margin:14px 0 0}
+@media(max-width:860px){.cu{grid-template-columns:1fr}.cu-parts{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.cu-parts{grid-template-columns:1fr}}
 /* map in 3D: lies back like a chart on a table, rises as it scrolls in, tilts toward the cursor */
 .gal{perspective:1700px;perspective-origin:50% 30%}
 .shot.map{overflow:visible;background:none;box-shadow:none;transform-style:preserve-3d;transform:rotateX(var(--rx,28deg)) rotateY(var(--ry,0deg));transform-origin:50% 60%;will-change:transform}
@@ -494,7 +514,7 @@ html,body{overflow-x:clip}
 <div class="veil" aria-hidden="true"><i></i></div>
 <nav id="nav">
   <a class="mark" href="#top"><img class="nemb" src="brand/star96.png?v=3" alt="" draggable="false">curio</a>
-  <div><a href="#solara">Solara</a><a href="#work">Work</a><a href="#log">Log</a><a href="#listening">Listening</a><a href="#connect">Find me</a></div>
+  <div><a href="#solara">Solara</a><a href="#curio">CURIO</a><a href="#work">Work</a><a href="#log">Log</a><a href="#listening">Listening</a><a href="#connect">Find me</a></div>
 </nav>
 
 <main>
@@ -532,10 +552,29 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<section class="band dark" id="curio">
+  <div class="in">
+    <h2 class="rv">curio</h2>
+    <div class="cu">
+      <div>
+        <p class="cu-lede rv">The AI I'm building to make Solara with me. It remembers every decision, checks other AIs' work against my rules, and is learning my eye for what looks right. It earns the right to act on its own, one kind of decision at a time.</p>
+        <div class="cu-parts">
+          <div class="cu-p rv" style="--dl:.05s"><strong data-n="6463">0</strong><b>remembers</b><span>records of the studio, learned by its own model, on my own machine</span></div>
+          <div class="cu-p rv" style="--dl:.1s"><strong data-n="52">0</strong><b>my law</b><span>rules in my own words; every answer from another AI is checked against them</span></div>
+          <div class="cu-p rv" style="--dl:.15s"><strong data-n="37">0</strong><b>learning my eye</b><span>versions of Solara's buildings it's learning to judge the way I do</span></div>
+          <div class="cu-p rv" style="--dl:.2s"><strong>earned</strong><b>not given</b><span>it predicts my calls in secret first; only a proven record lets it act</span></div>
+        </div>
+        <p class="cu-note rv">Numbers as of 24 dec. Honest about it: it quotes and checks today; it doesn't reason on its own yet.</p>
+      </div>
+      <div class="cu-term rv" id="cuTerm" aria-label="CURIO answering a question"><div class="bar"><i></i><i></i><i></i></div><div id="cuOut"></div></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="log">
   <div class="in">
     <h2 class="rv">devlog</h2>
-    <ol class="logl"><li class="lg rv" style="--dl:0.00s"><time>23 dec</time><b>Money that's real</b><span>Wallets, a bank and a ledger, all kept on the server so nobody can fake their cash.</span></li><li class="lg rv" style="--dl:0.05s"><time>23 dec</time><b>Built for 120 players</b><span>Measured every part of the world and ranked what would slow a full server.</span></li><li class="lg rv" style="--dl:0.10s"><time>23 dec</time><b>CURIO's marketing agent</b><span>Every time I approve something, CURIO shoots it in black and white.</span></li><li class="lg rv" style="--dl:0.15s"><time>23 dec</time><b>The map</b><span>Solara's island drawn from its own terrain, now in 3D on this page.</span></li><li class="lg rv" style="--dl:0.20s"><time>17 dec</time><b>Tannin Creek</b><span>A crossroads town laid out; forests in stands with clearings between them.</span></li><li class="lg rv" style="--dl:0.25s"><time>16 dec</time><b>Riverside planned</b><span>Streets, blocks and plots worked out from the ground they sit on.</span></li><li class="lg rv" style="--dl:0.30s"><time>10 dec</time><b>Drop back in</b><span>Lose connection and you get 90 seconds to come back exactly where you were.</span></li><li class="lg rv" style="--dl:0.35s"><time>9 dec</time><b>Frame-time bench</b><span>Frame times measured on every kind of device, phones included.</span></li></ol>
+    <ol class="logl"><li class="lg rv" style="--dl:0.00s"><time>24 dec</time><b>CURIO learns my eye</b><span>Two buildings side by side, I pick the better one; it learns what I see.</span></li><li class="lg rv" style="--dl:0.00s"><time>24 dec</time><b>CURIO's own law</b><span>My rules, compiled from my own words, check every AI answer the moment it lands.</span></li><li class="lg rv" style="--dl:0.00s"><time>23 dec</time><b>Money that's real</b><span>Wallets, a bank and a ledger, all kept on the server so nobody can fake their cash.</span></li><li class="lg rv" style="--dl:0.05s"><time>23 dec</time><b>Built for 120 players</b><span>Measured every part of the world and ranked what would slow a full server.</span></li><li class="lg rv" style="--dl:0.10s"><time>23 dec</time><b>CURIO's marketing agent</b><span>Every time I approve something, CURIO shoots it in black and white.</span></li><li class="lg rv" style="--dl:0.15s"><time>23 dec</time><b>The map</b><span>Solara's island drawn from its own terrain, now in 3D on this page.</span></li><li class="lg rv" style="--dl:0.20s"><time>17 dec</time><b>Tannin Creek</b><span>A crossroads town laid out; forests in stands with clearings between them.</span></li><li class="lg rv" style="--dl:0.25s"><time>16 dec</time><b>Riverside planned</b><span>Streets, blocks and plots worked out from the ground they sit on.</span></li><li class="lg rv" style="--dl:0.30s"><time>10 dec</time><b>Drop back in</b><span>Lose connection and you get 90 seconds to come back exactly where you were.</span></li><li class="lg rv" style="--dl:0.35s"><time>9 dec</time><b>Frame-time bench</b><span>Frame times measured on every kind of device, phones included.</span></li></ol>
   </div>
 </section>
 
@@ -1088,6 +1127,32 @@ void main(){
     };
   }
 
+
+  // ---------- CURIO: numbers count up, the terminal answers once it's on screen ----------
+  (() => {
+    const T = document.getElementById("cuTerm"); if (!T) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".cu-p").forEach(p => p.addEventListener("pointermove", e => { const r = p.getBoundingClientRect(); p.style.setProperty("--mx", (e.clientX - r.left) + "px"); }));
+    const ups = [...document.querySelectorAll(".cu-p strong[data-n]")];
+    const run = el => { const n = +el.dataset.n, t0 = performance.now(), D = 1600;
+      const f = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(n * e).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(f); };
+      if (calm) el.textContent = n.toLocaleString("en-US"); else requestAnimationFrame(f); };
+    const lines = [["q", "> what's the server memory budget for solara?"], ["a", "4,000 MB total, set 8 dec."], ["src", "  (standing note · server memory budget)"],
+      ["q", "> claude says: let's rent a gpu for tonight"], ["ok", "✗ breaks your law: no paid GPU rental without your approval"], ["src", "  (you, 23 dec)"],
+      ["q", "> which of these two houses is better?"], ["a", "learning: 37 versions to judge the way you do"]];
+    const out = document.getElementById("cuOut");
+    const type = async () => {
+      for (const [c, t] of lines) {
+        const d = document.createElement("div"); d.className = c; out.appendChild(d);
+        if (calm) { d.textContent = t; continue; }
+        for (let i = 1; i <= t.length; i++) { d.innerHTML = t.slice(0, i).replace(/&/g, "&amp;").replace(/</g, "&lt;") + '<span class="cur"></span>'; await new Promise(r => setTimeout(r, c === "q" ? 26 : 14)); }
+        d.textContent = t; await new Promise(r => setTimeout(r, c === "q" ? 380 : 650));
+      }
+      const c = document.createElement("span"); c.className = "cur"; out.appendChild(c);
+    };
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; seen.unobserve(e.target); e.target === T ? type() : run(e.target); }), { threshold: .35 });
+    seen.observe(T); ups.forEach(u => seen.observe(u));
+  })();
   // ---------- latest drops: data/promo.json, written by CURIO's marketing agent after the owner says yes ----------
   fetch("data/promo.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : []).then(feed => {
     const shots = [];
