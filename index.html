@@ -106,6 +106,9 @@ body.shake main{animation:shake .35s ease-out}
 .dot{width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:opacity .6s,width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease)}
 .dot.big{width:56px;height:56px;margin:-28px 0 0 -28px}
 @media(pointer:fine){.halo.on,.dot.on{opacity:1}}
+/* only our dot: the system pointer is hidden wherever the dot runs */
+html.nocur,html.nocur *{cursor:none!important}
+.dot{z-index:90}
 
 .band{padding-block:clamp(64px,9vw,130px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1100px;margin:0 auto}
@@ -1355,6 +1358,7 @@ void main(){
   addEventListener("pointermove", e => {
     mouse.tx = e.clientX; mouse.ty = e.clientY;
     if (calm || !fine) return;
+    document.documentElement.classList.add("nocur");
     if (!moving) { if (hx < -900) { hx = dx = e.clientX; hy = dy = e.clientY; } halo.classList.add("on"); dot.classList.add("on"); moving = true; requestAnimationFrame(follow); }
   });
   document.addEventListener("pointerleave", () => { halo.classList.remove("on"); dot.classList.remove("on"); });
