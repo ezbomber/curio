@@ -157,7 +157,16 @@ def main() -> None:
             raise SystemExit("no Application ID yet: put it in ~/.curio/discord_app_id")
         time.sleep(30); cid = client_id()
     since, last, ipc, beat, turned = int(time.time()), None, None, 0, time.time()
+    away = False
     while True:
+        # the timer is this sitting's, not the whole week's (the owner, 26 dec: "63 hours"): 30 min away from the Mac
+        # or a new day starts it again
+        idle = idle_seconds()
+        if idle > AWAY:
+            away = True
+        elif away or time.strftime("%Y-%m-%d", time.localtime(since)) != time.strftime("%Y-%m-%d"):
+            away, since, last = False, int(time.time()) - int(idle), None
+
         try:
             if ipc is None:
                 ipc = IPC(cid); ipc.connect()
@@ -178,6 +187,20 @@ def main() -> None:
             if once:
                 raise SystemExit(1)
         time.sleep(15)
+
+
+AWAY = 30 * 60
+
+
+def idle_seconds() -> float:
+    """how long since the last key or mouse movement on this Mac (IOHIDSystem's HIDIdleTime, nanoseconds); 0 if unknown"""
+    import re, subprocess
+    try:
+        out = subprocess.run(["ioreg", "-c", "IOHIDSystem", "-d", "4"], capture_output=True, text=True, timeout=5).stdout
+        m = re.search(r'"HIDIdleTime" = (\d+)', out)
+        return int(m.group(1)) / 1e9 if m else 0.0
+    except (OSError, subprocess.SubprocessError):
+        return 0.0
 
 
 if __name__ == "__main__":
